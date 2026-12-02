@@ -34,3 +34,11 @@
 4. **Not done**: independent standalone PostgreSQL `pg_dump/pg_restore` backup/recovery including roles, owners, privileges, `public.users`, `public.lawyer_verifications`, `vector`, `pg_stat_statements`, external role/extension parity. Matching isolated Neon cluster schema is *not* independent server restoration.
 5. Official `kr-law-go` source continues `enabled=false`, `redistribution_allowed=false`; authorized OC/API credential and redistribution rights not established. Real precedent E5/embeddings remain zero. No lawyer signatures and no production promotion or unreviewed expert badge.
 6. Next tasks: check v2.0 GitHub CI, preserve and update Drive handoff/queue, then research remaining short wiki articles or tackle independent restoration only in a legitimately permitted isolated environment.
+
+
+## Addendum: reproducible P1 100-candidate read-only QA
+- Added [source-controlled P1 canonical QA](../../scripts/legal_wiki/p1_100_canonical_latest_quality_qa_20261202.sql) (`cf3b132b777088c154e589c940027c0493f0ad4d`, blob `84fe41c599e3a58bcbf09924c28b0858b41384d5`); source-controlled `SELECT` only.
+- Executed exact GitHub SQL against both dev `legal_wiki` and isolated `lawygo_restore_full_20261202` schemas: `passed_schema_data_guardrails=true` both, 100 distinct latest revisions, 100 original/old-proposal hashes verified, 100 pending, 100 lengths ≥700 chars (min 701), 100 correct latest version numbers, 120 preserved historical amendment rows, 40 sidecar audit rows.
+- P1 latest revised text fingerprint `e87f69d9383150014ab0446918b66f75` identical on both sides. Original source fingerprint `f2936c3acea9a46767dd9590e55a64bc` unchanged; lawyer reviews/case embeddings remain zero.
+- Direct [Drive verified source mirror](https://docs.google.com/document/d/1Kl75MVwHFELENi9oQSbYnXM-03kh9HnufMEATNKVU50/edit) and [v1.7 manifest addendum](https://docs.google.com/document/d/1xzdpkvFogjhUQh6cht2BFF8yUnmuzlcnuN0u4BCUbhI/edit). Total source-controlled SQL Google Docs mirrors **36**; source folders and earlier backups preserved.
+- This quality/evidence structure QA is **not** verification of any cited legal proposition, source licensing, independent disaster recovery, or attorney signoff.
