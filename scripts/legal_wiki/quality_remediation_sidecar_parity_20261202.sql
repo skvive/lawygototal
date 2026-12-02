@@ -18,7 +18,7 @@ SELECT
  count(*) FILTER (WHERE revision_id BETWEEN 2834 AND 2853)::int AS wave_2_count,
  count(*) FILTER (WHERE source_hash=md5(body_markdown) AND legacy_proposed_hash=md5(proposed_body))::int AS original_and_legacy_hash_match,
  count(*) FILTER (WHERE review_state='pending_review' AND tenant='demo' AND status='draft' AND author_id='lw06-ai-draft')::int AS pending_and_isolated,
- count(*) FILTER (WHERE length(candidate_body)>=650 AND strpos(candidate_body,'공식')>0 AND strpos(candidate_body,'반론')>0 OR length(candidate_body)>=650 AND strpos(candidate_body,'반대')>0 AND strpos(candidate_body,'검수')>0)::int AS structural_review_cues,
+ count(*) FILTER (WHERE length(candidate_body)>=650 AND strpos(candidate_body,'공식')>0 AND (strpos(candidate_body,'## 상반되는 설명')>0 OR strpos(candidate_body,'## 예상 대립 주장')>0) AND strpos(candidate_body,'검수')>0)::int AS structural_review_cues,
  min(length(candidate_body))::int AS minimum_candidate_chars,
  max(length(candidate_body))::int AS maximum_candidate_chars,
  md5(string_agg(revision_id::text||':'||source_hash||':'||legacy_proposed_hash||':'||candidate_md5,'|' ORDER BY revision_id)) AS sidecar_data_fingerprint,
