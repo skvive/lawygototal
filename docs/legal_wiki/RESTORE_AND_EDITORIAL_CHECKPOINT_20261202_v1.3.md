@@ -62,4 +62,4 @@ Source revision fingerprint: `f2936c3acea9a46767dd9590e55a64bc` (ordered ID + pe
 
 ## CI
 - Commit 084 five workflows, including E5 synthetic inference, pilot, visual, edge, brand, newsletter: complete success checked.
-- Commit 085 CI was in progress on initial observation; recheck before claiming final.
+- Commit 085 all 5 GitHub Actions workflow runs completed successfully: wiki pilot + synthetic E5, website visual, edge-first routes, brand/PAN discovery, newsletter. Workflow IDs 46837458834 / 46837458934 / 46837458907 / 46837458967 / 46837458840.
