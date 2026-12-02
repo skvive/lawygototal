@@ -58,3 +58,9 @@
 2. Independently test `pg_dump`/ `pg_restore` with an authorized empty isolated PostgreSQL instance, including `public`, roles, owner, ACL, extensions and real query parity.
 3. Continue 1,814 draft and 580 beta short pages with subject-specific evidence/issue analysis in `pending_review`, never filler text or invented holdings.
 4. Obtain lawful API authorization and verify case references; arrange qualified legal review before any verified publication.
+
+## Reproducible 35-table fingerprint run
+- Source-controlled read-only script: [restore_35_table_data_fingerprint_20261202.sql](../../scripts/legal_wiki/restore_35_table_data_fingerprint_20261202.sql), GitHub commit `3eb481aa27ab00232c67c9b865f364bc99fac1fe`, blob SHA `c895f34e929ed720dbc86b70d82462cde736c6e9`.
+- Executed from the actual committed SQL source on development and isolated schema (only the schema qualifier substituted in the isolated execution): **35/35** table name, row count, normalized content checksum triples identical; each **11,943 rows** total.
+- Exact Google Drive SQL mirror, complete readback verified: https://docs.google.com/document/d/1vnCEr9cEeW3_WniH8WrpsLe8yHWCYq0jKHa-vq1zxHM/edit
+- This adds one more distinct SQL backup mirror to the v1.2 manifest, making **17 SQL backups total**; does not produce an independently restored PostgreSQL server.
