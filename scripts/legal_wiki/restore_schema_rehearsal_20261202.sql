@@ -9,6 +9,10 @@ DECLARE
   view_name text;
   view_definition text;
   copied_count bigint;
+  reference_count bigint;
+  total_copied bigint := 0;
+  max_identity bigint;
+  identity_sequence text;
 BEGIN
   IF to_regnamespace('lawygo_restore_test') IS NULL THEN
     RAISE EXCEPTION 'SAFETY: lawygo_restore_test absent. Run only in verified isolated JSONL restore test branch';
@@ -39,9 +43,33 @@ BEGIN
     EXECUTE format('INSERT INTO %I.%I OVERRIDING SYSTEM VALUE SELECT * FROM lawygo_restore_test.%I',
       target_schema,item.name,item.name);
     EXECUTE format('SELECT count(*) FROM %I.%I',target_schema,item.name) INTO copied_count;
-    IF copied_count IS DISTINCT FROM (SELECT reltuples::bigint FROM pg_class WHERE oid=to_regclass(format('lawygo_restore_test.%I',item.name))) THEN
-      -- reltuples estimates may be stale; never rely on them for acceptance.
-      NULL;
+    EXECUTE format('SELECT count(*) FROM lawygo_restore_test.%I',item.name) INTO reference_count;
+    IF copied_count <> reference_count THEN
+      RAISE EXCEPTION 'Row count mismatch for %: % <> %',item.name,copied_count,reference_count;
+    END IF;
+    total_copied := total_copied + copied_count;
+  END LOOP;
+
+  IF total_copied <> 11783 THEN
+    RAISE EXCEPTION 'Backup manifest total mismatch: % (expected 11783)',total_copied;
+  END IF;
+  -- Reset target-only identity sequences to the largest restored ID.
+  FOR item IN
+    SELECT c.relname AS name, a.attname AS identity_column
+    FROM pg_class c JOIN pg_attribute a ON a.attrelid=c.oid
+    WHERE c.relnamespace='legal_wiki'::regnamespace AND c.relkind IN ('r','p')
+    AND a.attnum>0 AND NOT a.attisdropped AND a.attidentity <> ''
+    ORDER BY c.relname, a.attname
+  LOOP
+    identity_sequence := pg_get_serial_sequence(
+      format('%I.%I',target_schema,item.name), item.identity_column);
+    IF identity_sequence IS NULL OR position(target_schema IN identity_sequence)=0 THEN
+      RAISE EXCEPTION 'Unsafe identity sequence for %.%',item.name,item.identity_column;
+    END IF;
+    EXECUTE format('SELECT max(%I) FROM %I.%I',item.identity_column,
+      target_schema,item.name) INTO max_identity;
+    IF max_identity IS NOT NULL THEN
+      EXECUTE format('SELECT setval(%L,%s,true)',identity_sequence,max_identity);
     END IF;
   END LOOP;
 
