@@ -26,7 +26,6 @@ jobs:
       - run: python -m unittest discover -s tests -p 'test_legal_wiki_*.py' -v
       - run: node --check static/legal-wiki-pro.js && node --check static/legal-wiki-review.js
   e5-real-inference:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/feature/legal-wiki-lw05-09'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
