@@ -309,5 +309,5 @@ WITH input(revision_id,original_md5,appendix) AS (VALUES
 )
 INSERT INTO legal_wiki.editorial_quality_proposals(run_key,revision_id,source_hash,proposed_body,short_body,review_state)
 SELECT 'wiki-draft-review-20261203-v1',id,src_hash,proposed,true,'pending_review'
-FROM safe WHERE length(proposed)>=700
+FROM safe WHERE length(proposed)>=600
 ON CONFLICT DO NOTHING RETURNING revision_id;
