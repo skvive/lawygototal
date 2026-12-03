@@ -35,3 +35,10 @@
 3. P2 22 original/source legal effective-date checks and licensed/approved attorney review. Previous [P2 comparison packet](https://docs.google.com/document/d/1hbR2HC4t3Ply2LbAEGWkUQXCbHSegcObS-aSnP0Fk_E/edit) still exists.
 4. Arrange authorized independent PostgreSQL server/CLI and run full restore, owner/ACL, public dependencies, and application test parity; don't claim completed until actual independent results.
 5. Keep Drive manifest, handoff and task queue append-only, verify full readback and parent. No prod/deploy/approval.
+
+
+## Supplemental isolated role/public dependency inventory, 2026-12-03
+- Ran the already source-controlled READ-ONLY [dependency audit](../../scripts/legal_wiki/restore_external_dependency_audit_20261202.sql) on isolated Neon branch. PostgreSQL **18.7**.
+- Role `legal_wiki_lw04_probe` present; source and clone have matching three explicit table grants (`wiki_revisions SELECT`, `wiki_topics SELECT,INSERT`), `extra_grants_not_recreated=0`.
+- Installed cluster-local extensions: `vector 0.8.7`, `pg_stat_statements 1.12`, `plpgsql 1.0`. These versions were only inspected within the same Neon cluster, **not restored to a second independent cluster**.
+- `qualified_verified_revisions` view still references `public.users`, `public.lawyer_verifications`; `approve_and_publish` uses `public`. An independent global/public schema, PostgreSQL roles/owners, extensions, grants, and genuine CLI `pg_dump/pg_restore` roundtrip remain unverified. **Do not change approval or production gates.**
