@@ -30,10 +30,10 @@
 
 **Proposed substitute, review only:**
 
-> 대법원 **2001. 2. 26.이 아닌 2002. 2. 26. 선고 2001다77697** 판결은 *아파트 임대차*에서 임차인의 목적물 인도에 관한 유효한 이행제공·통지 여부가 보증금 반환채무의 지체책임에 미치는 영향을 다룬 **일반 임대차 참조 판례**다. 상가건물에 직접 적용할 특별법 관련 논점은 별도로 검토한다. 대법원 **2023. 11. 9. 선고 2023다257600** 판결은 「상가건물 임대차보호법」 제9조 제2항이 적용되는 상가건물 임대차에서 보증금 반환 전 계약 종료 후에도 임대차관계가 존속하는 것으로 보는 효과와, 임차인이 계속 목적물을 사용·수익한 경우 **기존 약정 차임**과 **시가 차임 상당 부당이득**의 구별을 직접 다뤘다. 따라서 임차 목적물의 용도, 상가임대차법 적용 여부, 실제 사용·수익, 해지·종료일, 보증금 반환, 인도·통지 및 청구원인에 따라 두 판결의 관련성을 서로 구분한다. *판례와 사건사실의 직접성·후속판례 및 적용 시점은 변호사 검수 전 판단 유보.*
+> 대법원 **2002. 2. 26. 선고 2001다77697** 판결은 *아파트 임대차*에서 임차인의 목적물 인도에 관한 유효한 이행제공·통지 여부가 보증금 반환채무의 지체책임에 미치는 영향을 다룬 **일반 임대차 참조 판례**다. 상가건물에 직접 적용할 특별법 관련 논점은 별도로 검토한다. 대법원 **2023. 11. 9. 선고 2023다257600** 판결은 「상가건물 임대차보호법」 제9조 제2항이 적용되는 상가건물 임대차에서 보증금 반환 전 계약 종료 후에도 임대차관계가 존속하는 것으로 보는 효과와, 임차인이 계속 목적물을 사용·수익한 경우 **기존 약정 차임**과 **시가 차임 상당 부당이득**의 구별을 직접 다뤘다. 따라서 임차 목적물의 용도, 상가임대차법 적용 여부, 실제 사용·수익, 해지·종료일, 보증금 반환, 인도·통지 및 청구원인에 따라 두 판결의 관련성을 서로 구분한다. *판례와 사건사실의 직접성·후속판례 및 적용 시점은 변호사 검수 전 판단 유보.*
 
 **Sources opened and read:** [SC 2002-02-26 2001다77697 full judgment](https://law.go.kr/LSW/precInfoP.do?precSeq=81316) (apartment/tender and communication), [SC 2023-11-09 2023다257600 full judgment](https://www.law.go.kr/precInfoP.do?evtNo=2023%EB%8B%A4257600) (direct commercial law decision), [Commercial Building Lease Act art.9(2), inspected 2026-05-12 version](https://www.law.go.kr/LSW/lsInfoP.do?ancNo=21083&ancYd=20251111&efYd=20260512&lsiSeq=279651).
-- **Explicit preservation:** the 2002-02-26 date is the actual original ruling date. The phrase '2001. 2. 26.이 아닌' in the replacement is an editorial cross-check note; for the polished public version, use the simple date '**2002. 2. 26.**' without that contrast.
+- **Date verification:** the actual 2001다77697 judgment date is **2002-02-26**, directly confirmed against the official full judgment.
 
 **Risk addressed:** relying only on the housing decision for a commercial lease misses the additional specific commercial lease precedent and might confuse agreed rent liability with unjust-enrichment calculation. Neither decision establishes who can receive a deposit when the *tenant corporation itself* is in insolvency.
 
