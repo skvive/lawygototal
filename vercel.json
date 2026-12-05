@@ -15,6 +15,22 @@
   ],
   "routes": [
     {
+      "src": "^/robots\\.txt$",
+      "dest": "/static/robots.txt",
+      "headers": {
+        "Content-Type": "text/plain; charset=utf-8",
+        "Cache-Control": "public, max-age=300"
+      }
+    },
+    {
+      "src": "^/sitemap\\.xml$",
+      "dest": "/static/sitemap.xml",
+      "headers": {
+        "Content-Type": "application/xml; charset=utf-8",
+        "Cache-Control": "public, max-age=300"
+      }
+    },
+    {
       "src": "/static/(.*)",
       "dest": "/static/$1",
       "headers": {

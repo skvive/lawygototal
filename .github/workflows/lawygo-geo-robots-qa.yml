@@ -1,0 +1,24 @@
+name: LAWYGO GEO public robots and sitemap contracts
+on:
+  pull_request:
+    paths:
+      - "static/robots.txt"
+      - "static/sitemap.xml"
+      - "static/geo-faq.html"
+      - "static/index.html"
+      - "vercel.json"
+      - "tests/geo-public-indexing.test.mjs"
+      - ".github/workflows/lawygo-geo-robots-qa.yml"
+permissions:
+  contents: read
+jobs:
+  verify-geo-indexing:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "22"
+      - name: Read-only root crawl and private route assertions
+        run: node --test tests/geo-public-indexing.test.mjs
