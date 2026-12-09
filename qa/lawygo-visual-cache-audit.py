@@ -3,17 +3,20 @@ import json
 import re
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
-release=json.loads((ROOT/"static/design-release.json").read_text(encoding="utf-8"))["release"]
+manifest=json.loads((ROOT/"static/design-release.json").read_text(encoding="utf-8"))
+release=manifest["release"]
+page_releases=manifest.get("page_releases",{})
 pages=("index","journal","wiki","note","pro","pan","channel","pricing","partnership","payment","strategy","dashboard","product")
 asset=re.compile(r"""(?:href|src)=["'](/static/[^"'\s<>]+\.(?:css|js)(?:\?[^"'\s<>]+)?)["']""")
 for name in pages:
     html=(ROOT/"static"/f"{name}.html").read_text(encoding="utf-8")
     assert html.count('name="lawygo-design-revision"')==1,name
-    assert f'name="lawygo-design-revision" content="{release}"' in html,name
+    version=page_releases.get(name,release)
+    assert f'name="lawygo-design-revision" content="{version}"' in html,name
     assets=asset.findall(html)
     assert len(assets)>=2,(name,len(assets))
     assert len(assets)==len(set(assets)),f"Duplicate CSS/JS: {name}"
-    assert all("?v=" in a and release in a for a in assets),(name,assets)
+    assert all("?v=" in a and version in a for a in assets),(name,assets)
     assert r"\n</head>" not in html, f"Literal escaped newline: {name}"
 journal=(ROOT/"static/journal.html").read_text(encoding="utf-8")
 assert all(f'id="{x}"' in journal for x in
@@ -40,7 +43,7 @@ note_page=(ROOT/"static/note.html").read_text(encoding="utf-8")
 portal_css=(ROOT/"static/lawygo-editorial-portal-v8.css").read_text(encoding="utf-8")
 assert "법률 영상·전문가 콘텐츠" in pan_page
 assert "법률자료 검색과 문서 정리" in note_page
-assert note_page.index('id="note-editor"') < note_page.index('id="ly-note-ai"')
+assert note_page.index('id="lnw-chat-form"') < note_page.index('id="note-editor"')
 assert "Korean-first PAN / text-first NOTE" in portal_css
 pan=(ROOT/"static/pan-published-v2-20261108.js").read_text(encoding="utf-8")
 assert "summary_ko" in pan and "영문 원문 한국어 자동번역" in pan

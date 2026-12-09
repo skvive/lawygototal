@@ -84,6 +84,13 @@ function articleCard(item, rubric, kind='tile') {
   a.href=safeJournalUrl(item.url)||'#journal-front-left';
   a.target='_blank';a.rel='noopener noreferrer';
   a.dataset.sourcePhotoCard='true';
+  // Preserve modifier-click to open the source directly; ordinary click shows
+  // the text-only editorial reader with its explicit original-source link.
+  a.addEventListener('click',event=>{
+    if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey) return;
+    event.preventDefault();
+    openIssue(item);
+  });
   a.append(el('span',rubric||'NEWSWIRE · PRESS RELEASE','rubric'),sourcePhoto(item,kind==='tile'?'journal-source-photo':'journal-side-photo'),
     el('h3',item.title),
     el('p',item.summary||''),

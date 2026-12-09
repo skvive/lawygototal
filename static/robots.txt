@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /dashboard
+Disallow: /payment
+Disallow: /static/dashboard.html
+Disallow: /static/newsletter-admin.html
+Disallow: /static/newsletter-studio.html
+Disallow: /static/note.html
+
+Sitemap: https://lawygo.lexid.site/sitemap.xml

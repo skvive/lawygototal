@@ -1,5 +1,10 @@
 {
   "release": "20261121-pan-note-ko-v13",
   "description": "Korean-first PAN and text-first NOTE, retained LAWYGO JOURNAL and WIKI v12",
-  "source_branch": "master"
+  "source_branch": "master",
+  "page_releases": {
+    "journal": "20261125-newswire-korean-v16",
+    "note": "20261125-note-trim-v14",
+    "pan": "20261125-pan-short-page-v15"
+  }
 }

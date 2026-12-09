@@ -81,11 +81,15 @@ class FiveServiceIntegrationTest(unittest.TestCase):
         self.assertIn("/api/pan/content", script)
         self.assertIn("youtube-nocookie.com/embed/", script)
         self.assertNotIn("innerHTML", script)
+        import json
+        releases = json.loads(read("static/design-release.json"))
         for path in ("journal", "pan", "note"):
             html = read(f"static/{path}.html")
-            self.assertIn('href="/static/lawygo-service-integration-20261105.css?v=20261121-pan-note-ko-v13"', html)
+            version = releases["page_releases"].get(path, releases["release"])
+            self.assertIn(f'href="/static/lawygo-service-integration-20261105.css?v={version}"', html)
         for path in ("pan", "note"):
-            self.assertIn('src="/static/lawygo-service-integration-20261105.js?v=20261121-pan-note-ko-v13"', read(f"static/{path}.html"))
+            version = releases["page_releases"].get(path, releases["release"])
+            self.assertIn(f'src="/static/lawygo-service-integration-20261105.js?v={version}"', read(f"static/{path}.html"))
         wiki = read("static/wiki.html")
         self.assertIn('src="/static/lawygo-wiki-restored-20261111.js?v=20261121-pan-note-ko-v13"', wiki)
 

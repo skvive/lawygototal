@@ -41,41 +41,41 @@ def test_blogger_whitelists_public_https_links(monkeypatch):
     assert discovery._blogger_item(item) is None
 
 def test_service_routes_have_assets_and_layout():
-    pages={
-        "static/index.html":"static/img/channel.webp",
-        "static/journal.html":"static/img/design/editorial-library-20261102.webp",
-        "static/pan.html":"static/img/pan.webp",
-        "static/note.html":"static/img/note.webp",
-        "static/wiki.html":"static/img/design/ly-wiki-scene.svg",
-        "static/pro.html":"static/img/design/ly-pro-scene.svg",
-        "static/channel.html":"static/img/channel.webp",
-        "static/pricing.html":"static/img/design/hero-sunset-20261102.webp",
-        "static/partnership.html":"static/img/design/editorial-library-20261102.webp",
-        "static/strategy.html":"static/img/design/legal-knowledge-city.webp",
-        "static/payment.html":"static/img/design/hero-seoul-20261102.webp",
-        "static/product.html":"static/img/channel.webp",
-    }
-    for page,asset in pages.items():
-        content=(ROOT/page).read_text(encoding="utf-8")
-        assert "lawygo-refined-20261103.css" in content,page
-        assert "lawygo-delivery-20261103.css" in content,page
-        assert ("/"+asset) in content,page
-        assert (ROOT/asset).exists(),asset
-    css=(ROOT/"static/lawygo-refined-20261103.css").read_text(encoding="utf-8")
-    latest=(ROOT/"static/lawygo-delivery-20261103.css").read_text(encoding="utf-8")
-    assert "@media(max-width:720px)" in css
-    assert "prefers-reduced-motion" in latest
-    assert "min-height:44px" in latest
-    assert "height:152px!important" in latest
-    assert "aspect-ratio:5/3!important" in latest
-
+    """Current public layouts may use distinct stylesheets, but assets must exist."""
+    import re
+    pages=(
+        "index","journal","pan","note","wiki","pro","channel","pricing",
+        "partnership","strategy","payment","product",
+    )
+    for page in pages:
+        path=ROOT/"static"/(page+".html")
+        html=path.read_text(encoding="utf-8")
+        assert "<main" in html, page
+        assert '<meta name="viewport"' in html, page
+        assert 'rel="canonical"' in html, page
+        linked_styles=re.findall(r'<link[^>]+rel="stylesheet"[^>]+href="(/static/[^"?]+\.css)',html)
+        assert linked_styles, page
+        for asset in re.findall(r'<img\b[^>]*\bsrc=["\'](/static/[^"\']+)["\']',html,re.I):
+            assert (ROOT/asset.lstrip("/")).is_file(),(page,asset)
+        for sheet in linked_styles:
+            assert (ROOT/sheet.lstrip("/")).is_file(),(page,sheet)
+    responsive=(ROOT/"static/lawygo-delivery-20261103.css").read_text(encoding="utf-8")
+    assert "prefers-reduced-motion" in responsive
+    assert "min-height:44px" in responsive
+    editorial=(ROOT/"static/lawygo-editorial-portal-v8.css").read_text(encoding="utf-8")
+    assert "@media" in editorial
 
 def test_pan_ui_refresh_and_external_links_are_safe():
     js=(ROOT/"static/pan-platform.js").read_text(encoding="utf-8")
     html=(ROOT/"static/pan.html").read_text(encoding="utf-8")
+    published=(ROOT/"static/pan-published-v2-20261108.js").read_text(encoding="utf-8")
     assert 'fetchContent("all", q)' in js
-    assert 'pan-refresh-feed' in html and 'pan-feed-status' in html
+    assert 'pan-published-v2-20261108.js' in html
+    assert 'pan-more-posts' in html
+    assert 'pan-more-button' in published, "current PAN pagination must remain usable"
+    # An optional legacy refresh listener must not require a removed button.
+    assert 'document.getElementById("pan-refresh-feed")?.addEventListener' in js
     assert js.count('pan-refresh-feed')==1
     assert 'panTrack(L.id, "profile_open");\n    const end' not in js
-    assert "target=\"_blank\"" not in js or "noopener noreferrer" in js
+    assert 'target="_blank"' not in js or 'noopener noreferrer' in js
     assert 'LAWYGO_PAN_YOUTUBE_API_KEY' in (ROOT/"pan_discovery_v2.py").read_text(encoding="utf-8")

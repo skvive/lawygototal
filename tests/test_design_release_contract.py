@@ -15,17 +15,26 @@ ASSET = re.compile(r'(?:href|src)="(/static/[^"]+\.(?:css|js)(?:\?[^"]*)?)"')
 class DesignReleaseTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.release = json.loads((ROOT / "static/design-release.json").read_text(encoding="utf-8"))["release"]
+        cls.manifest = json.loads((ROOT / "static/design-release.json").read_text(encoding="utf-8"))
+        cls.release = cls.manifest["release"]
+        cls.page_releases = cls.manifest.get("page_releases", {})
 
     def test_all_public_assets_fingerprinted(self):
         for name in PUBLIC:
             with self.subTest(page=name):
                 data = (ROOT / "static" / (name + ".html")).read_text(encoding="utf-8")
-                self.assertIn(f'name="lawygo-design-revision" content="{self.release}"', data)
+                version = self.page_releases.get(name, self.release)
+                self.assertIn(f'name="lawygo-design-revision" content="{version}"', data)
                 assets = ASSET.findall(data)
                 self.assertGreaterEqual(len(assets), 2, name)
-                self.assertTrue(all("?v=" in url and self.release in url for url in assets), (name, assets))
+                self.assertTrue(all("?v=" in url and version in url for url in assets), (name, assets))
                 self.assertEqual(len(assets), len(set(assets)), "duplicate CSS/JS reference in " + name)
+
+    def test_page_versions_are_scoped_and_safe(self):
+        self.assertTrue(set(self.page_releases).issubset(PUBLIC))
+        for page, value in self.page_releases.items():
+            with self.subTest(page=page):
+                self.assertRegex(value, r"^[a-zA-Z0-9][a-zA-Z0-9_-]{7,55}$")
 
     def test_html_routes_no_store_but_apis_unchanged(self):
         config = json.loads((ROOT / "vercel.json").read_text(encoding="utf-8"))
