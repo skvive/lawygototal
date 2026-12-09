@@ -69,10 +69,20 @@ const tasks = [];
  const page=await testContext.newPage();
  const check=(name,pass,details)=>tasks.push({name,pass:!!pass,...(details?{details}: {})});
  try{
+  // Journal v16 reads image-verified Korean legal news from the public PAN API.
+  // Fixture images are intercepted locally for QA only; never published as news.
+  const img=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAusB9YPilN8AAAAASUVORK5CYII=','base64');
+  await page.route('**/qa-geo-newswire-*.png',route=>route.fulfill({status:200,contentType:'image/png',body:img}));
+  const news=[
+    {id:'qa-lead',title:'공개 법률 정책 주요 자료',summary:'공개 법률 정책 자료, 원문 확인 필요',published:'2026-11-29',source:'뉴스와이어'},
+    {id:'qa-korean',title:'한국 지식재산 정책 개정',summary:'지식재산 및 법률 정책 안내',published:'2026-11-27',source:'뉴스와이어'},
+    {id:'qa-civil',title:'민사소송 공개 판례 안내',summary:'공개 자료의 소송 절차 안내',published:'2026-11-26',source:'뉴스와이어'},
+  ].map((item,i)=>({...item,content_type:'newswire',url:'https://www.newswire.co.kr/newsRead.php?no='+String(910001+i),
+     thumb_url:'https://www.newswire.co.kr/qa-geo-newswire-'+i+'.png'}));
   await page.route('**/api/journal/feed',route=>route.fulfill({status:200,contentType:'application/json',
-   body:JSON.stringify({kr:[{id:'qa-korean',region:'kr',title:'한국 지식재산 정책 개정',summary:'지식재산 및 법률 정책 안내',source:'공식 자료',
-    published:'2026-11-21',url:'https://example.com/kr'}],us:[{id:'qa-english',region:'us',title:'Federal Markets Policy Update',summary:'Markets in 2026',
-    source:'U.S. public source',published:'2026-11-20',url:'https://example.com/us'}],editorial:[]})}));
+     body:JSON.stringify({disclaimer:'QA source fixture; verify real newswire links independently.'})}));
+  await page.route('**/api/pan/content?**',route=>route.fulfill({status:200,contentType:'application/json',
+     body:JSON.stringify({items:news})}));
   await page.goto(BASE+'/journal',{waitUntil:'domcontentloaded'});
   await page.locator('#journal-front-left .side-story').first().waitFor({timeout:12000});
   check('journal-newspaper-layout',await page.locator('.front-grid,#journal-lead,#journal-front-left,#journal-right').count()===4);
@@ -82,6 +92,8 @@ const tasks = [];
   await page.locator('#journal-issue-close').click();
   check('journal-newsletter-preserved',await page.locator('#newsletterSignupJournal').count()===1);
   await page.unroute('**/api/journal/feed');
+  await page.unroute('**/api/pan/content?**');
+  await page.unroute('**/qa-geo-newswire-*.png');
  }catch(e){check('journal-restoration-smoke',false,String(e).slice(0,250))}
  try{
   await page.route('**/api/posts?product=wiki&limit=12',route=>route.fulfill({status:200,contentType:'application/json',
