@@ -786,6 +786,22 @@ def newsletter_studio():
 @app.get('/dashboard')
 def dashboard_page():
     return FileResponse(ROOT/'static'/'dashboard.html', headers={'X-Robots-Tag': 'noindex, nofollow'})
+@app.get('/p/lawsearch', include_in_schema=False)
+@app.get('/lawsearch', include_in_schema=False)
+def lawsearch_home():
+    return FileResponse(ROOT/'static'/'lawsearch'/'index.html', headers={'X-Robots-Tag':'noindex, nofollow','Cache-Control':'private, no-store'})
+
+@app.get('/p/lawsearch/{page}', include_in_schema=False)
+def lawsearch_page(page: str):
+    if page not in {'lawyers','check','booking','archive','guides','partners'}:
+        err(404,'서비스가 없습니다.')
+    return FileResponse(ROOT/'static'/'lawsearch'/(page+'.html'), headers={'X-Robots-Tag':'noindex, nofollow','Cache-Control':'private, no-store'})
+
+@app.get('/api/lawsearch/status')
+def lawsearch_status(response: Response):
+    response.headers['Cache-Control'] = 'private, no-store'
+    return {'directory_enabled': False, 'booking_enabled': False, 'payment_enabled': False, 'wiki_publication_enabled': False}
+
 @app.get('/p/{product}')
 def product_page(product:str):
     if product not in PRODUCTS:err(404,'서비스가 없습니다.')
