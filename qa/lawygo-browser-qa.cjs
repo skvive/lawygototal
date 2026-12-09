@@ -71,7 +71,7 @@ const tasks = [];
  try{
   // Journal v16 reads image-verified Korean legal news from the public PAN API.
   // Fixture images are intercepted locally for QA only; never published as news.
-  const img=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAusB9YPilN8AAAAASUVORK5CYII=','base64');
+  const img=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAMAAAADCAIAAADZSiLoAAAAF0lEQVR4nGP88ukdAwMDAwMDEwMMIFgAT64C2kKf5kwAAAAASUVORK5CYII=','base64');
   await page.route('**/qa-geo-newswire-*.png',route=>route.fulfill({status:200,contentType:'image/png',body:img}));
   const news=[
     {id:'qa-lead',title:'공개 법률 정책 주요 자료',summary:'공개 법률 정책 자료, 원문 확인 필요',published:'2026-11-29',source:'뉴스와이어'},
