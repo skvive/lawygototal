@@ -42,23 +42,30 @@ def test_wiki_reader_is_a_standalone_research_detail_view():
     assert "'/p/note'" in script or '"/p/note"' in script
 
 
-def test_generated_legal_visual_is_used_by_wiki():
+def test_wiki_native_visual_and_public_source_boundary():
     wiki = read("static/wiki.html")
-    stylesheet = read("static/portal-workspaces.css")
-    asset = ROOT / "static/img/design/legal-knowledge-city.webp"
+    sheet = read("static/lawygo-wiki-restored-20261111.css")
+    logo = ROOT / "static/logo.svg"
 
-    assert asset.exists()
-    assert "portal-wiki-image" in wiki
-    assert "/static/img/design/legal-knowledge-city.webp" in stylesheet
+    assert logo.is_file()
+    assert "/static/logo.svg" in wiki
+    assert "/static/lawygo-wiki-restored-20261111.css" in wiki
+    assert '<main id="main-content"' in wiki
+    assert "공개 자료는 출처 및 최신성을 확인" in wiki
+    assert "비공개 사건" in wiki
+    assert len(sheet) > 1000
 
-
-def test_wiki_and_note_keep_shared_platform_navigation():
-    for page in ("static/wiki.html", "static/note.html"):
-        html = read(page)
-        assert "/static/platform-switcher.css" in html
-        assert "/static/platform-switcher.js" in html
-        assert '<meta name="description"' in html
-
+def test_wiki_and_note_keep_safe_cross_service_navigation():
+    wiki = read("static/wiki.html")
+    note = read("static/note.html")
+    assert 'aria-label="법률백과 상단 내비게이션"' in wiki
+    assert 'href="/p/wiki?view=search"' in wiki
+    assert 'href="/p/note"' in wiki
+    assert '<meta name="description"' in wiki
+    for asset in ("/static/platform-switcher.css", "/static/platform-switcher.js"):
+        assert asset in note
+    assert 'href="/p/wiki?view=search"' in note
+    assert '<meta name="description"' in note
 
 def test_shared_brand_accessible_name_matches_visible_wordmark():
     shell = read("static/brand-shell.js")
@@ -101,7 +108,7 @@ def test_pan_note_korean_first_text_layout():
     assert "법률자료 검색과 문서 정리" in note
     assert "문서 서식 선택" in note
     assert 'id="lnw-chat-form"' in note and 'id="noteDraftContent"' in note
-    assert note.index('id="note-editor"') < note.index('id="ly-note-ai"')
+    assert note.index('id="lnw-chat-form"') < note.index('id="note-editor"')
     assert "wiki-native-workspace" not in note
     assert 'href="/p/wiki?view=search"' in note
     assert "Korean-first PAN / text-first NOTE" in css
