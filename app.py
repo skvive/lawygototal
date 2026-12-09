@@ -800,7 +800,16 @@ def lawsearch_page(page: str):
 @app.get('/api/lawsearch/status')
 def lawsearch_status(response: Response):
     response.headers['Cache-Control'] = 'private, no-store'
-    return {'directory_enabled': False, 'booking_enabled': False, 'payment_enabled': False, 'wiki_publication_enabled': False}
+    import lawsearch_directory
+    return {'directory_enabled': lawsearch_directory.enabled(), 'booking_enabled': False, 'payment_enabled': False, 'wiki_publication_enabled': False}
+
+@app.get('/api/lawsearch/lawyers')
+def lawsearch_lawyers(response: Response, db=Depends(database), limit: int=Query(60, ge=1, le=60)):
+    import lawsearch_directory
+    response.headers['Cache-Control'] = 'private, no-store'
+    if not lawsearch_directory.enabled():
+        return {'items': [], 'enabled': False}
+    return {'items': lawsearch_directory.public_profiles(db, DEFAULT_TENANT, limit), 'enabled': True}
 
 @app.get('/p/{product}')
 def product_page(product:str):

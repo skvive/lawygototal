@@ -62,3 +62,43 @@ jobs:
           path: qa-output/
           retention-days: 14
           if-no-files-found: warn
+
+  lawsearch-isolated:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r requirements.txt pytest
+      - name: Independent preview privacy and routes tests
+        run: python -m pytest -q tests/test_lawsearch_preview.py tests/test_b2c_growth_static.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          node --check static/lawsearch/lawsearch.js
+          npm install --no-save --no-audit playwright@1.64.1
+          npx playwright install --with-deps chromium
+      - name: Run isolated browser checks
+        env:
+          LAWYGO_DB_PATH: /tmp/lawsearch-ci.db
+          LAWYGO_UPLOAD_PATH: /tmp/lawsearch-ci-uploads
+          LAWYGO_SECURE_COOKIES: 'false'
+          LAWYGO_LAWSEARCH_DIRECTORY_ENABLED: '0'
+        run: |
+          nohup python -m uvicorn app:app --host 127.0.0.1 --port 8018 > /tmp/lawsearch-ci.log 2>&1 &
+          for i in $(seq 1 40); do
+            if curl --fail -s http://127.0.0.1:8018/api/health >/dev/null; then break; fi
+            sleep 2
+          done
+          node qa/lawsearch-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lawsearch-responsive-qa
+          path: qa-output/lawsearch/
+          retention-days: 14
