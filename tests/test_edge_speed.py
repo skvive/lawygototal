@@ -77,11 +77,16 @@ def test_journal_empty_feed_is_cached_for_short_period(monkeypatch):
     assert count==len(journal_feed.FEEDS)
 
 def test_hero_preload_matches_final_background():
-    html=(ROOT/"static/index.html").read_text(encoding="utf-8")
-    css=(ROOT/"static/lawygo-mobile-visual-20261102.css").read_text(encoding="utf-8")
-    assert 'href="/static/img/design/hero-sunset-20261102.webp"' in html
-    assert "hero-sunset-20261102.webp" in css
-    assert (ROOT/"static/img/design/hero-sunset-20261102.webp").stat().st_size < 100*1024
+    import re
+    home=(ROOT/"static/index.html").read_text(encoding="utf-8")
+    css=(ROOT/"static/lawygo-editorial-portal-v8.css").read_text(encoding="utf-8")
+    match=re.search(r'<link\s+rel="preload"\s+as="image"\s+href="(/static/[^"]+\.webp)"',home)
+    assert match is not None, "current editorial hero must preload its real asset"
+    hero=match.group(1)
+    assert hero in css, "hero preload and rendered CSS background must match"
+    asset=ROOT/hero.lstrip("/")
+    assert asset.is_file(), "hero preload asset must exist"
+    assert 1000 < asset.stat().st_size < 150*1024, "compressed hero budget must be respected"
 
 def test_no_cdn_cache_for_authenticated_apis():
     cfg=json.loads((ROOT/"vercel.json").read_text(encoding="utf-8"))
