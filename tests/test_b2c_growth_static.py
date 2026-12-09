@@ -15,5 +15,8 @@ def test_existing_home_preserved():
     for k in ['newsletterSignup','newsletterEmail','newsletterConsent','lawygo-home-feed-v8.js','brand-home.js','brand-unified-v7.js','/journal','/p/wiki','/p/note','/p/pan','/pro','/dashboard','lg-customer']:
         assert k in h
 def test_tools():
-    assert (B/'tools.html').read_text(encoding='utf-8').count('data-calc="')==6
+    assert (B/'tools.html').read_text(encoding='utf-8').count('data-calc="')==18
     assert 'fetch(' not in (B/'tools.js').read_text(encoding='utf-8')
+
+    assert '<form' not in (B/'tools.html').read_text(encoding='utf-8')
+    assert len(list((B/'images').glob('*.webp')))==6
