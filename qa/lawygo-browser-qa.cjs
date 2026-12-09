@@ -144,7 +144,7 @@ const tasks = [];
   check('note-decorative-mark-removed',await page.locator('.lawygo-ai-icon,.lawygo-ai-brand-mark').count()===0);
   check('note-korean-text-heading',(await page.locator('#lnw-chat-welcome h1').innerText()).includes('법률자료 검색과 문서 정리'));
   check('note-visible-korean-send',(await page.locator('#lnw-chat-send').innerText()).trim()==='실행');
-  check('note-editor-order',await page.evaluate(()=>document.getElementById('note-editor').compareDocumentPosition(document.getElementById('ly-note-ai')) & Node.DOCUMENT_POSITION_FOLLOWING));
+  check('note-editor-order',await page.evaluate(()=>{const composer=document.getElementById('lnw-chat-form'),editor=document.getElementById('note-editor');return !!composer&&!!editor&&!!(composer.compareDocumentPosition(editor)&Node.DOCUMENT_POSITION_FOLLOWING)}));
   await page.locator('[data-lnw-example]').first().click();
   check('note-quick-prompt-fills',((await page.locator('#lnw-chat-input').inputValue()).includes('개인정보')));
   await page.locator('[data-note-template="case"]').click();
