@@ -29,6 +29,18 @@ def release() -> str:
     return result
 
 
+def page_release(name: str) -> str:
+    """Preserve independently published public-page asset versions."""
+    manifest = json.loads((ROOT / "static/design-release.json").read_text(encoding="utf-8"))
+    overrides = manifest.get("page_releases", {})
+    if not isinstance(overrides, dict) or not set(overrides).issubset(PAGES):
+        raise ValueError("Unknown public page override")
+    version = overrides.get(name, manifest["release"])
+    if not isinstance(version, str) or not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_-]{7,55}", version):
+        raise ValueError("Unsafe page release identifier")
+    return version
+
+
 def replace_links(html: str, name: str, version: str) -> str:
     def rewrite(match: re.Match[str]) -> str:
         uri = match.group("url")
@@ -69,7 +81,7 @@ def collect_changes() -> list[tuple[Path, bytes]]:
     for name in PAGES:
         path = ROOT / "static" / (name + ".html")
         raw = path.read_bytes()
-        updated = replace_links(raw.decode("utf-8"), name, ver).encode("utf-8")
+        updated = replace_links(raw.decode("utf-8"), name, page_release(name)).encode("utf-8")
         if updated != raw:
             changes.append((path, updated))
     config = ROOT / "vercel.json"
