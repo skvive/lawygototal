@@ -29,13 +29,19 @@ def test_static_public_routes_avoid_function_startup():
     for path,source in PUBLIC.items():
         assert resolved[path]=="/static/"+source
         assert (ROOT/"static"/source).exists()
-    assert routes[0]["src"]=="/static/(.*)"
+    assert routes[0]["src"]==r"^/robots\.txt$"
+    assert routes[0]["dest"]=="/static/robots.txt"
+    assert routes[1]["src"]==r"^/sitemap\.xml$"
+    assert routes[1]["dest"]=="/static/sitemap.xml"
+    static_route=next((r for r in routes if r["src"]=="/static/(.*)"),None)
+    assert static_route is not None and routes.index(static_route)==2
     assert routes[-2]=={"src":"/api/(.*)","dest":"app.py"}
     assert routes[-1]=={"src":"/(.*)","dest":"app.py"}
     assert all(r.get("headers",{}).get("Cache-Control","").startswith("private, no-store") for r in routes if r["src"] in PUBLIC)
     assert all("no-store" in r.get("headers",{}).get("Cache-Control","") for r in routes if r["src"] in PUBLIC)
-    assert all(r.get("headers",{}).get("X-Lawygo-Design-Release") == "20261105-designrefresh3" for r in routes if r["src"] in PUBLIC)
-    assert "s-maxage=0" in routes[0]["headers"]["Cache-Control"]
+    current_release=json.loads((ROOT/"static/design-release.json").read_text(encoding="utf-8"))["release"]
+    assert all(r.get("headers",{}).get("X-Lawygo-Design-Release") == current_release for r in routes if r["src"] in PUBLIC)
+    assert "s-maxage=0" in static_route["headers"]["Cache-Control"]
 
 def test_journal_sources_are_bounded_and_parallel(monkeypatch):
     journal_feed._CACHE.update(at=0.0,items=[])
