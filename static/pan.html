@@ -101,6 +101,38 @@ body.pan-media-v2 #pan-more-button{margin-bottom:0!important}
     <div class="pan-hub-hero-art"><img src="/static/img/design/lawygo-hero-premium-20261104.webp" width="1200" height="760" alt="법률 콘텐츠 스튜디오와 전문가를 표현한 LAWYGO 이미지" loading="eager"><span class="pan-hero-image-label">LAWYGO PAN <small>법률 미디어</small></span></div>
     </div></section>
 
+    <section class="pan-live-hub" id="pan-legal-live" aria-labelledby="pan-legal-live-title">
+      <div class="wrap">
+        <div class="pan-live-top">
+          <div><span class="pan-live-eyebrow">SOURCE-VERIFIED · 법률 자료</span>
+            <h2 id="pan-legal-live-title">공개 법률 영상·기사 <em>원문 확인</em></h2>
+            <p>출처가 확인된 공개 자료만 표시합니다. 실제 생방송이나 전문가 자격·성과를 보증하지 않습니다. 게시일과 적용 법령을 원문에서 확인하세요.</p>
+          </div>
+          <a class="pan-live-more" href="#pan-more-posts">전체 공개 콘텐츠 보기 ↗</a>
+        </div>
+        <div class="pan-live-layout">
+          <div class="pan-live-stage">
+            <span class="pan-live-stage-label">LAWYGO PAN · LEGAL RESEARCH</span>
+            <h3>법률 콘텐츠를 원문과 함께 검토하세요.</h3>
+            <p>법률 전문가 콘텐츠, 판례 해설 및 공개 영상 링크를 안내합니다. 등록되지 않은 원본이나 비공개 사건자료는 표시하지 않습니다.</p>
+            <div class="pan-live-quick"><a href="#pan-featured">최신 영상 확인</a><a href="#pan-us-legal">해외 법률자료 확인</a></div>
+          </div>
+          <div class="pan-live-feed">
+            <div class="pan-live-feed-head"><h3>공개 법률 소스</h3><span>실시간 방송 여부와 무관</span></div>
+            <div id="pan-legal-live-feed" aria-live="polite">
+              <p class="pan-live-empty">확인된 공개 자료를 불러오고 있습니다. 연결되지 않으면 기존 게시물 영역을 이용하세요.</p>
+            </div>
+          </div>
+        </div>
+        <div class="pan-live-player" id="pan-legal-player" hidden>
+          <div class="pan-live-player-head"><strong id="pan-legal-player-title">공개 법률 영상</strong>
+            <button type="button" id="pan-legal-player-close" aria-label="동영상 닫기">닫기 ×</button></div>
+          <div class="pan-live-player-frame" id="pan-legal-player-frame"></div>
+          <a id="pan-legal-player-source" href="#pan-more-posts" target="_blank" rel="noopener noreferrer">원본 소스 열기 ↗</a>
+          <p>공개 YouTube 링크만 개인정보 보호형 플레이어로 재생합니다. 외부 채널로 이동할 수 있습니다.</p>
+        </div>
+      </div>
+    </section>
 
     <section class="pan-us-insights" id="pan-us-legal" aria-labelledby="pan-us-heading">
       <div class="pan-media-container">
