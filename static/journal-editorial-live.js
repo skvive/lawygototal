@@ -8,7 +8,7 @@ const el = (tag, text, className) => {
 function safeJournalUrl(raw) {
   try {
     const u=new URL(String(raw||''), location.origin);
-    return u.protocol==='https:' ? u.href : null;
+    return raw && u.protocol==='https:' && !u.username && !u.password ? u.href : null;
   } catch {return null;}
 }
 function sourceImage(raw) {
@@ -110,11 +110,14 @@ function wireItem(item) {
   a.append(sourcePhoto(item,'journal-wire-photo'),el('small',item.source||'뉴스와이어'),el('strong',item.title));
   return a;
 }
+function journalEmpty(message) {
+  return el('p',message||'공개된 원문 사진이 확인된 기사가 없습니다.','lyd-feed-empty');
+}
 function showSourceSection(id,items,render) {
   const root=document.getElementById(id);
   if(!root) return;
   root.replaceChildren();
-  if(!items.length){root.hidden=true;return}
+  if(!items.length){root.hidden=id!=='journal-lead';if(id==='journal-lead')root.append(journalEmpty());return}
   root.hidden=false;
   items.forEach((item,i)=>root.append(render(item,i)));
 }
@@ -194,6 +197,8 @@ nl?.addEventListener("submit", async (e) => {
 
 boot().catch((err) => {
   console.error(err);
+  const root=document.getElementById('journal-lead');
+  if(root){root.hidden=false;root.replaceChildren(journalEmpty('피드를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.'));}
   document.getElementById("journal-disclaimer").textContent =
     "피드를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.";
 });

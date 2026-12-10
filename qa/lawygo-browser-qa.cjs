@@ -69,18 +69,23 @@ const tasks = [];
  const page=await testContext.newPage();
  const check=(name,pass,details)=>tasks.push({name,pass:!!pass,...(details?{details}: {})});
  try{
-  await page.route('**/api/journal/feed',route=>route.fulfill({status:200,contentType:'application/json',
-   body:JSON.stringify({kr:[{id:'qa-korean',region:'kr',title:'한국 지식재산 정책 개정',summary:'지식재산 및 법률 정책 안내',source:'공식 자료',
-    published:'2026-11-21',url:'https://example.com/kr'}],us:[{id:'qa-english',region:'us',title:'Federal Markets Policy Update',summary:'Markets in 2026',
-    source:'U.S. public source',published:'2026-11-20',url:'https://example.com/us'}],editorial:[]})}));
+  await page.route('**/api/journal/feed',r=>r.fulfill({json:{editorial:[],kr:[],us:[]}}));
+  const feed=[1,2].map((i)=>({id:'qa-news-'+i,content_type:'newswire',title:'한국 지식재산 정책 개정 '+i,summary:'테스트 전용 공개 기사',source:'QA',published:'2026-11-'+(20+i),url:'https://www.newswire.co.kr/newsRead.php?no=qa'+i,thumb_url:'https://www.newswire.co.kr/thumb/qa'+i+'.png'}));
+  await page.route('https://www.newswire.co.kr/thumb/qa*.png',r=>r.fulfill({path:path.resolve('static/brand/icon-32.png'),contentType:'image/png'}));
+  await page.route('**/api/pan/content?**',r=>r.fulfill({json:{items:feed}}));
   await page.goto(BASE+'/journal',{waitUntil:'domcontentloaded'});
   await page.locator('#journal-front-left .side-story').first().waitFor({timeout:12000});
   check('journal-newspaper-layout',await page.locator('.front-grid,#journal-lead,#journal-front-left,#journal-right').count()===4);
-  check('journal-live-feed-restored',(await page.locator('#journal-front-left').textContent()).includes('한국 지식재산 정책 개정'));
-  await page.locator('#journal-front-left .side-story').first().click();
-  check('journal-editorial-reader',(await page.locator('#journal-issue-overlay').getAttribute('aria-hidden'))==='false');
-  await page.locator('#journal-issue-close').click();
+  const story=page.locator('#journal-front-left .side-story').first();
+  check('journal-live-feed-restored',(await story.textContent()).includes('한국 지식재산 정책 개정'));
+  check('journal-source-link-safe',(await story.getAttribute('href')).startsWith('https://www.newswire.co.kr/')&&(await story.getAttribute('rel')).includes('noopener'));
+  await page.unroute('**/api/pan/content?**');
+  await page.route('**/api/pan/content?**',r=>r.fulfill({json:{items:[]}}));
+  await page.reload({waitUntil:'domcontentloaded'});
+  await page.locator('#journal-lead .lyd-feed-empty').waitFor();
+  check('journal-truthful-empty',await page.locator('#journal-lead .lyd-feed-empty').isVisible());
   check('journal-newsletter-preserved',await page.locator('#newsletterSignupJournal').count()===1);
+  await page.unroute('**/api/pan/content?**');
   await page.unroute('**/api/journal/feed');
  }catch(e){check('journal-restoration-smoke',false,String(e).slice(0,250))}
  try{
@@ -99,7 +104,7 @@ const tasks = [];
   await page.locator('#wikiResults .wresult').first().waitFor({timeout:11000});
   check('wiki-search-still-functional',await page.locator('#view-search').isVisible());
   await page.locator('#wikiResults .wresult').first().click();
-  await page.locator('#wikiArticleTitle').getByText('임대차 법률 용어').waitFor({timeout:11000});
+  await page.locator('#wikiArticleTitle').filter({hasText:'임대차 법률 용어'}).waitFor({timeout:11000});
   check('wiki-article-reader-preserved',(await page.locator('#wikiArticleBody').textContent()).includes('임대차 자료 본문'));
   check('wiki-source-section-preserved',await page.locator('#wikiArticleSourceLabel').count()===1);
  }catch(e){check('wiki-reference-qa',false,String(e).slice(0,260))}
@@ -132,7 +137,7 @@ const tasks = [];
   check('note-decorative-mark-removed',await page.locator('.lawygo-ai-icon,.lawygo-ai-brand-mark').count()===0);
   check('note-korean-text-heading',(await page.locator('#lnw-chat-welcome h1').innerText()).includes('법률자료 검색과 문서 정리'));
   check('note-visible-korean-send',(await page.locator('#lnw-chat-send').innerText()).trim()==='실행');
-  check('note-editor-order',await page.evaluate(()=>document.getElementById('note-editor').compareDocumentPosition(document.getElementById('ly-note-ai')) & Node.DOCUMENT_POSITION_FOLLOWING));
+  check('note-editor-order',await page.evaluate(()=>document.getElementById('note-chat-workspace').compareDocumentPosition(document.getElementById('note-editor')) & Node.DOCUMENT_POSITION_FOLLOWING));
   await page.locator('[data-lnw-example]').first().click();
   check('note-quick-prompt-fills',((await page.locator('#lnw-chat-input').inputValue()).includes('개인정보')));
   await page.locator('[data-note-template="case"]').click();
