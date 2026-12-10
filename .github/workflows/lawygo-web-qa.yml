@@ -75,12 +75,13 @@ jobs:
           python-version: '3.11'
       - run: python -m pip install -r requirements.txt pytest
       - name: Independent preview privacy and routes tests
-        run: python -m pytest -q tests/test_lawsearch_preview.py tests/test_b2c_growth_static.py tests/test_lawsearch_booking.py tests/test_lawsearch_blogger.py
+        run: python -m pytest -q tests/test_lawsearch_preview.py tests/test_b2c_growth_static.py tests/test_lawsearch_booking.py tests/test_lawsearch_blogger.py tests/test_lawsearch_http.py
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
       - run: |
           node --check static/lawsearch/lawsearch.js
+          node --check static/lawsearch/pilot.js
           npm install --no-save --no-audit playwright@1.64.1
           npx playwright install --with-deps chromium
       - name: Run isolated browser checks
@@ -104,5 +105,5 @@ jobs:
           name: lawsearch-responsive-qa
           path: |
             qa-output/lawsearch/
-            qa-output/LAWSEARCH_TEMPLATE_v1.3.zip
+            qa-output/LAWSEARCH_TEMPLATE_v1.4.zip
           retention-days: 14

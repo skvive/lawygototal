@@ -142,6 +142,40 @@ def register(app,g):
     def status(response:Response):
         response.headers['Cache-Control']='private, no-store'
         return {'enabled':enabled(),'payment_enabled':False,'review_public':False}
+    @app.get('/api/lawsearch/pilot/partner',dependencies=[Depends(gate)])
+    def partner_workspace(user=Depends(auth),db=Depends(db_dep)):
+        uid=actor(user)
+        rows=db.execute("""SELECT p.id,p.title FROM posts p
+          JOIN boards b ON b.id=p.board_id AND b.tenant=p.tenant AND b.product='pan' AND b.deleted_at IS NULL
+          JOIN lawyer_verifications v ON v.user_id=p.author_id AND v.tenant=p.tenant
+          WHERE p.tenant=? AND p.author_id=? AND p.product='pan' AND p.kind='profile'
+          AND p.status='published' AND p.visibility='public' AND p.deleted_at IS NULL
+          AND v.status='approved' AND v.checked_at IS NOT NULL AND v.checked_by IS NOT NULL
+          ORDER BY p.updated_at DESC LIMIT 60""",(tenant,uid)).fetchall()
+        e=db.execute("SELECT profile_id,status FROM ls_enrollments WHERE tenant=? AND lawyer_id=?",(tenant,uid)).fetchone()
+        return {'profiles':[dict(x) for x in rows],'enrollment':dict(e) if e else None,'is_admin':user['role']=='admin'}
+
+    @app.get('/api/lawsearch/pilot/admin/enrollments',dependencies=[Depends(gate)])
+    def pending_enrollments(user=Depends(auth),db=Depends(db_dep)):
+        actor(user);g['require_admin'](user)
+        rows=db.execute("""SELECT e.profile_id,e.status,e.consent_at,p.title
+          FROM ls_enrollments e JOIN posts p ON p.id=e.profile_id AND p.tenant=e.tenant
+          WHERE e.tenant=? AND e.status='pending' AND p.deleted_at IS NULL
+          AND p.status='published' AND p.visibility='public'
+          ORDER BY e.consent_at LIMIT 100""",(tenant,)).fetchall()
+        return {'items':[dict(x) for x in rows]}
+
+    @app.get('/api/lawsearch/pilot/partner/slots',dependencies=[Depends(gate)])
+    def partner_slots(user=Depends(auth),db=Depends(db_dep)):
+        uid=actor(user)
+        rows=db.execute("""SELECT s.id,s.starts_at,s.method,s.duration,s.state,
+          CASE WHEN EXISTS(SELECT 1 FROM ls_bookings b WHERE b.slot_id=s.id AND b.state='reserved') THEN 'reserved'
+               WHEN EXISTS(SELECT 1 FROM ls_bookings b WHERE b.slot_id=s.id AND b.state='completed') THEN 'completed'
+               ELSE 'available' END AS booking_state
+          FROM ls_slots s WHERE s.tenant=? AND s.lawyer_id=? ORDER BY s.starts_at DESC LIMIT 100""",
+          (tenant,uid)).fetchall()
+        return {'items':[dict(x) for x in rows]}
+
     @app.post('/api/lawsearch/pilot/enroll',dependencies=[Depends(gate)])
     def enrollment(body:EnrollIn,user=Depends(csrf),db=Depends(db_dep)):
         return submit(db,tenant,actor(user),body.profile_id,now())
