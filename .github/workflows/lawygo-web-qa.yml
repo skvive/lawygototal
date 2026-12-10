@@ -75,7 +75,7 @@ jobs:
           python-version: '3.11'
       - run: python -m pip install -r requirements.txt pytest
       - name: Independent preview privacy and routes tests
-        run: python -m pytest -q tests/test_lawsearch_preview.py tests/test_b2c_growth_static.py
+        run: python -m pytest -q tests/test_lawsearch_preview.py tests/test_b2c_growth_static.py tests/test_lawsearch_booking.py
       - uses: actions/setup-node@v4
         with:
           node-version: '22'

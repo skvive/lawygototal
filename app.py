@@ -831,6 +831,9 @@ newsletter_monthly_v5.register(app, globals())
 import seo_discovery
 seo_discovery.register(app, database, DEFAULT_TENANT)
 
+import lawsearch_booking
+lawsearch_booking.register(app, globals())
+
 if __name__=='__main__':
     import uvicorn
     uvicorn.run('app:app',host='127.0.0.1',port=8018,reload=False)
