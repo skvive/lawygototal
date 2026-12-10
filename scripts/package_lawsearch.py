@@ -1,0 +1,19 @@
+"""Package the module and reviewed preview assets only, no environment or database files."""
+from pathlib import Path
+from zipfile import ZipFile,ZIP_DEFLATED
+ROOT=Path(__file__).resolve().parents[1]
+roots=['static/lawsearch','static/b2c','templates/lawsearch','qa-output/lawsearch']
+files=['lawsearch_directory.py','lawsearch_booking.py','migrations/lawsearch_free_pilot.sql','scripts/lawsearch_blogger_drafts.py','scripts/package_lawsearch.py','tests/test_lawsearch_booking.py','tests/test_lawsearch_preview.py','tests/test_lawsearch_blogger.py','qa/lawsearch-browser-qa.cjs','qa/lawsearch-blog-qa.cjs','static/brand/icon-32.png','docs/planning/LAWSEARCH_FREE_PILOT_20261210.md','docs/planning/LAWSEARCH_BLOGGER_HANDOFF_20261210.md','docs/planning/LAWSEARCH_V1_20261210.md','docs/planning/LAWSEARCH_TEMPLATE_V13.md']
+for name in roots:
+    files.extend(str(p.relative_to(ROOT)) for p in (ROOT/name).rglob('*') if p.is_file())
+files.extend(str(p.relative_to(ROOT)) for p in (ROOT/'static/img/design').glob('lawygo-*-v6.webp'))
+files.extend(['static/brand/lawygo-mark-flat-20261124.svg','static/favicon.ico'])
+out=ROOT/'qa-output/LAWSEARCH_TEMPLATE_v1.3.zip'
+out.parent.mkdir(exist_ok=True)
+with ZipFile(out,'w',ZIP_DEFLATED) as z:
+    for p in sorted(set(files)):
+        f=ROOT/p
+        if not f.is_file():raise FileNotFoundError(p)
+        z.write(f,p)
+    z.writestr('README.txt','LAWSEARCH v1.3 integration module. See docs/planning/LAWSEARCH_TEMPLATE_V13.md. No credentials or production DB. Requires LAWYGO TOTAL host for API and shared assets. Preview only.')
+print('PACKAGED',out.name,len(set(files))+1)

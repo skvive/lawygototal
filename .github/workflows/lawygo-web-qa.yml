@@ -75,7 +75,7 @@ jobs:
           python-version: '3.11'
       - run: python -m pip install -r requirements.txt pytest
       - name: Independent preview privacy and routes tests
-        run: python -m pytest -q tests/test_lawsearch_preview.py tests/test_b2c_growth_static.py tests/test_lawsearch_booking.py
+        run: python -m pytest -q tests/test_lawsearch_preview.py tests/test_b2c_growth_static.py tests/test_lawsearch_booking.py tests/test_lawsearch_blogger.py
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -96,9 +96,13 @@ jobs:
             sleep 2
           done
           node qa/lawsearch-browser-qa.cjs
+          node qa/lawsearch-blog-qa.cjs
+          python scripts/package_lawsearch.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: lawsearch-responsive-qa
-          path: qa-output/lawsearch/
+          path: |
+            qa-output/lawsearch/
+            qa-output/LAWSEARCH_TEMPLATE_v1.3.zip
           retention-days: 14
