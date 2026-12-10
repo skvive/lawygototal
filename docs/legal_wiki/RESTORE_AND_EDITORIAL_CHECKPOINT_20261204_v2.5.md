@@ -1,0 +1,34 @@
+# LAWYGO TOTAL 2026-12-04 v2.5 — pending editorial proposals +40, immutable source and dual-Neon replay
+
+## Baseline and release safety
+- This v2.5 checkpoint continues [v2.4](./RESTORE_AND_EDITORIAL_CHECKPOINT_20261204_v2.4.md), preserving the previously completed **22/22 P2 first-pass source-law topic map** and the separate [unapproved 247/1363 BEFORE/AFTER repair note](./P2_UNAPPROVED_CORRECTION_DIFF_247_1363_20261204_v1.md) **without applying it to prior proposal data**.
+- Repository `skvive/lawygototal`, `feature/legal-wiki-lw05-09`; source original branch `main`, production Neon branch `br-dark-bread-a1utk6yw` and approved/published statuses are untouched.
+- Previous v2.4 latest addendum commit `f4e320d88ff6d9473615f5ae72bdb1aee3ae1143` and v2.4 P2 correction note `0e9c711057dede692c4b59e534ea95c51c9c1dc3` GitHub Actions **each 5/5 completed successfully**.
+- Code-generated structured and topic-specific editing suggestions are **not official verified law**. This checkout performs no official-law content import/embeddings and no approval; 0 lawyer reviews.
+
+## New source-controlled migrations, QA and Drive full-source mirrors
+| Item | Source-controlled SQL | Verified blob | Google Drive full source |
+| --- | --- | --- | --- |
+| 109 beta 20 | [109 migration](../../migrations/legal_wiki/109_beta_short_editorial_proposals_20261204.sql) | `61984c637dc2acb9b3e3c00f54468f0d9f95055b` | [SQL109](https://docs.google.com/document/d/1hDtORKgi-a1U4Tifz3hEic5yMvYm21mbyHaW5mGhh-4/edit) |
+| 110 draft 20 | [110 migration](../../migrations/legal_wiki/110_draft_short_editorial_proposals_20261204.sql) | `db48fc22bedba9d6d7a29d065dfd79145d06cb47` | [SQL110](https://docs.google.com/document/d/1oBlZ6koDmnc0Etz7X4zAFY7TyfOMUBSJmizaLMO2tzA/edit) |
+| 109+110 QA | [Read-only QA](../../scripts/legal_wiki/proposals_109_110_quality_qa_20261204.sql) | `747290abff6ae5bdfaec16166dce596718648b22` | [SQL QA](https://docs.google.com/document/d/1YEVVp34UsY5Nqzf1SSzk0I-nkfZ0qNZrqgMXOt9go8A/edit) |
+
+- Source migration 109 commit `eaa158490fa5dfffabae01f968f8467add2c3635`: `published` short original beta IDs **207–226**, individually specified critical question, original records evidence, adverse interpretations and official-law/source check. Each source `md5(body_markdown)` pinned, `tenant='demo'`, status `published`, length<500, no preexisting proposal, conflict-safe. 20/20 dev INSERT; 20/20 isolated restore INSERT.
+- Source migration 110 commit `91c85c8f2facfaa4f1d1c4e8a17010d37c9fa373`: `draft` short original IDs **1011–1030** authored by `lw06-ai-draft`, individualized relevant claim/document evidence, contrary evidence and law check. Same source-hash/tenant/status/author/no duplicate guard. 20/20 dev; 20/20 isolated restore.
+- Source read-only QA commit `1b550dcc0a38464852c8d76907a3742356907ec0`; independently re-fetched GitHub source and executed **actual identical queries** against both schemas. 40 distinct IDs, **20 beta + 20 draft**, **40/40 original MD5 matches**, `demo + pending_review` **40/40**, 40 short source texts, **40/40 proposed bodies ≥700 chars**, shortest **762** chars. Fingerprint `7ed45d85231dd118e9f036049e774395` identical, `passed_guardrails=true` both.
+- No existing `wiki_revisions` text or previous proposals overwritten. Only new `legal_wiki.editorial_quality_proposals` records inserted, `pending_review` only. Both dev and isolated had **512** proposal rows immediately before replay, then **552** after.
+- Prior SQL109 and SQL110 GitHub CI **5/5 success each**; QA source commit **4/5 success, 1 in progress** when last polled; recheck. This new checkpoint commit triggers separate 5 GitHub workflow runs.
+
+## Data integrity and reproducible regression
+- Neon project `red-dream-20992254`, dev branch `br-winter-bonus-a1s7vvon` schema `legal_wiki`; isolated same-cluster branch `br-bitter-tooth-a1hgy4oj`, schema `lawygo_restore_full_20261202`. **Same cluster logical replay != external physical disaster recovery.**
+- Existing original `wiki_revisions` **3,003** unchanged, full corpus MD5 digest `f2936c3acea9a46767dd9590e55a64bc`. All unverified published beta originals still **770**; `editorial_quality_proposals` now **552** cumulative, P1 historical `editorial_quality_amendments` **120**, P1 sidecar **40**, lawyer reviews **0** and genuine case embeddings **0**.
+- Source-controlled 37-table normalized JSONB fingerprint/rowcount QA re-run on both schemas: **37/37 equal**, **12,383 physical rows** each (previous 12,343 +40 new). Tenant query `상속` unchanged **15 hits**, fingerprint `a7fb79d9be40b9a4bf7b5ace328986f2`; review digest 3,003 fingerprint `a35677f2cabfd6f76ddd37ed712c7a4d`.
+- Canonical latest P1 QA **100/100** successfully matched after replay, 120 historical records, MD5 `e87f69d9383150014ab0446918b66f75`; prior P2 22 before/after original+candidate MD5 **22/22**, `passed_document_database_provenance=true`, fingerprint `728fb89604e712c63fa3de709d6a766e`. Content correctness not established by hash checks.
+- Remaining <500-character sources without a separate pending improvement candidate: **1,674 draft** and **440 published beta**, total **2,114**. Do not label unpublished as publicly verified.
+- Existing source-linked 46 SQL full-text mirrors plus 3 new unique ones = **49 SQL full-text backup docs** in Google Drive `ChatGPT_Library`, initial 15 JSONL sources and earlier v2.0 manifest preserved. New [Drive SQL backup manifest v2.1](https://docs.google.com/document/d/1arO3ddkBJrvpEyIVYIqShSrjUSRxsNo8RKF1QHdZPFY/edit). New Google Docs mirror titles were duplicate-searched, and 3/3 copies source-fulltext and parent-folder readback verified. Direct Google Drive storage without local Library uploads.
+
+## Legal and recovery blockers / remaining actions
+- Separate 247/1363 proposed corrections still await **actual qualified legal review**, publication approval **0**. P2 **22 topic source links** mapped only; historical effective-law application, directly controlling actual case law, negative citator and event-specific verification remain incomplete.
+- Legal corpus connector `kr-law-go.enabled=false` and `redistribution_allowed=false`; official law.go.kr API/redistribution permissions not verified; do not bulk copy/republish official statutory or court full texts.
+- True independent `pg_dump/pg_restore` on another PostgreSQL instance including global roles/owners/ACL/extensions plus `public.users`, `public.lawyer_verifications` and `approve_and_publish` behavior remains unavailable and not certified. Do not produce unsupported independent DR success claims.
+- Next: finish GitHub 109+110 QA CI, verify v2.5 doc CI, continue original-MD5-guarded individualized edits on short draft1,674 / short beta440, preserve source, pending and previous versions. Obtain an attorney to validate legal statements before any content release.
