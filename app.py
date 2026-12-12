@@ -833,6 +833,8 @@ seo_discovery.register(app, database, DEFAULT_TENANT)
 
 import lawsearch_booking
 lawsearch_booking.register(app, globals())
+import lawsearch_handoff
+lawsearch_handoff.register(app, globals())
 
 if __name__=='__main__':
     import uvicorn

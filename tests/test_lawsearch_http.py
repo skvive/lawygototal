@@ -45,6 +45,7 @@ def test_pilot_authenticated_workflow(tmp_path,monkeypatch):
             return c.request(method,path,json=body,headers=headers)
         p='/api/lawsearch/pilot'
         assert root.get(p+'/bookings').status_code==401
+        assert root.get(p+'/notifications').status_code==401
         assert call('foreign','GET',p+'/partner').status_code==403
         assert call('law','POST',p+'/enroll',{'profile_id':'qa-profile','consent':True}).status_code==403
         assert call('law','POST','/api/pan/verification',{'professional_number':'SYNTHETIC-QA'}).status_code==200
@@ -66,6 +67,9 @@ def test_pilot_authenticated_workflow(tmp_path,monkeypatch):
         assert call('client','POST',p+'/bookings',data).json()['id']==bid
         assert call('other','POST',p+'/bookings',{**data,'request_id':'b'*32}).status_code==409
         assert call('other','GET',p+'/bookings').json()['items']==[]
+        assert call('other','GET',p+'/notifications').json()['items']==[]
+        assert call('client','GET',p+'/notifications').json()['items'][0]['booking_id']==bid
+        assert call('other','POST',p+'/bookings/'+bid+'/handoff',{}).status_code==404
         assert call('other','POST',p+'/bookings/'+bid+'/cancel',{}).status_code==409
         assert call('law','GET',p+'/partner/slots').json()['items'][0]['booking_state']=='reserved'
         assert call('law','POST',p+'/bookings/'+bid+'/complete',{}).status_code==409
