@@ -31,7 +31,7 @@ def test_gateway_fail_closed_and_signed_scope(monkeypatch):
     monkeypatch.setenv('LAWYGO_LS_GATEWAY_URL','https://example.invalid/lawsearch/join')
     assert h.config()[0].startswith('https:')
     r={'id':'secret-booking','lawyer_id':'law','starts_at':1000,'duration':15,'method':'phone'}
-    token=h.signed_claims(b'x'*32,'t','law',1850)
+    token=h.signed_claims(b'x'*32,'t','law',r,1850)
     p,s=token.split('.')
     assert hmac.compare_digest(base64.urlsafe_b64decode(s+'='*((-len(s))%4)),hmac.new(b'x'*32,p.encode(),hashlib.sha256).digest())
     x=json.loads(base64.urlsafe_b64decode(p+'='*((-len(p))%4)))
