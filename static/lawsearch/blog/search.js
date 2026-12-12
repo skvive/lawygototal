@@ -1,0 +1,1 @@
+'use strict';const q=document.querySelector('#blog-q');q.addEventListener('input',()=>{let n=0;for(const a of document.querySelectorAll('[data-search]')){a.hidden=!a.dataset.search.includes(q.value.trim());if(!a.hidden)n++;}document.querySelector('#blog-count').textContent=n+'개 가이드 시안';});

@@ -1,0 +1,62 @@
+import base64,json,hmac,hashlib,sqlite3
+from pathlib import Path
+import pytest
+from fastapi import HTTPException
+import lawsearch_handoff as h
+import lawsearch_payment_guard as pay
+ROOT=Path(__file__).resolve().parents[1]
+
+def test_payment_signature_amount_and_replay():
+    key=b'x'*32
+    e=dict(event_id='test-event',payment_id='test-pay',merchant_id='test-merchant',amount=25000,currency='KRW',state='paid')
+    raw=json.dumps(e).encode()
+    sig=hmac.new(key,b'1000.'+raw,hashlib.sha256).hexdigest()
+    assert pay.verify_event(raw,sig,1000,key,1000)==e
+    assert pay.verify_event(raw+b' ',sig,1000,key,1000) is None
+    assert pay.verify_event(raw,sig,1000,key,1301) is None
+    order={**e,'state':'pending'}
+    assert pay.reconcile(e,order,set())=='paid'
+    assert pay.reconcile(e,order,{'test-event'})=='duplicate'
+    assert pay.reconcile(e,{**order,'amount':1},set())=='reject'
+    assert pay.reconcile(e,{**order,'state':'refunded'},set())=='reject'
+    assert pay.reconcile({**e,'state':'refunded'}, {**order,'state':'paid'},set())=='refunded'
+
+def test_gateway_fail_closed_and_signed_scope(monkeypatch):
+    monkeypatch.delenv('LAWYGO_LS_GATEWAY_ENABLED',raising=False)
+    assert h.config() is None
+    monkeypatch.setenv('LAWYGO_LS_GATEWAY_ENABLED','1')
+    monkeypatch.setenv('LAWYGO_LS_GATEWAY_KEY','x'*32)
+    monkeypatch.setenv('LAWYGO_LS_GATEWAY_URL','http://example.invalid/lawsearch/join')
+    assert h.config() is None
+    monkeypatch.setenv('LAWYGO_LS_GATEWAY_URL','https://example.invalid/lawsearch/join')
+    assert h.config()[0].startswith('https:')
+    r={'id':'secret-booking','lawyer_id':'law','starts_at':1000,'duration':15,'method':'phone'}
+    token=h.signed_claims(b'x'*32,'t','law',r,1850)
+    p,s=token.split('.')
+    assert hmac.compare_digest(base64.urlsafe_b64decode(s+'='*((-len(s))%4)),hmac.new(b'x'*32,p.encode(),hashlib.sha256).digest())
+    x=json.loads(base64.urlsafe_b64decode(p+'='*((-len(p))%4)))
+    assert x['exp']==1900 and x['role']=='lawyer' and x['mode']=='audio'
+    assert 'secret-booking' not in json.dumps(x) and x['sub']!='law'
+
+def test_notification_and_eligibility_tenant_scope():
+    c=sqlite3.connect(':memory:');c.row_factory=sqlite3.Row
+    c.executescript("""CREATE TABLE users(id TEXT PRIMARY KEY,tenant,display_name);
+      CREATE TABLE boards(id TEXT PRIMARY KEY,tenant,product,deleted_at);
+      CREATE TABLE posts(id TEXT PRIMARY KEY,tenant,board_id,author_id,product,kind,status,visibility,deleted_at);
+      CREATE TABLE lawyer_verifications(user_id,tenant,status,checked_at,checked_by);
+      INSERT INTO users VALUES('law','t','QA'),('client','t','QA');
+      INSERT INTO boards VALUES('pan','t','pan',NULL);
+      INSERT INTO posts VALUES('p','t','pan','law','pan','profile','published','public',NULL);
+      INSERT INTO lawyer_verifications VALUES('law','t','approved','date','staff');""")
+    c.executescript((ROOT/'migrations/lawsearch_free_pilot.sql').read_text())
+    c.executescript("""INSERT INTO ls_enrollments VALUES('t','law','p','approved',1,'staff',1);
+      INSERT INTO ls_slots VALUES('s','t','law',10000,'video',15,'open');
+      INSERT INTO ls_bookings VALUES('b','t','s','client','law','r','reserved',1,1);""")
+    assert h.notifications(c,'t','client',9500)[0]['event']=='join_window'
+    assert h.notifications(c,'other','client',9500)==[]
+    assert h.notifications(c,'t','outsider',9500)==[]
+    assert h.eligible(c,'t','client','b',9500)['method']=='video'
+    for tenant,user,now in [('other','client',9500),('t','outsider',9500),('t','client',9399),('t','client',10900)]:
+        with pytest.raises(HTTPException):h.eligible(c,tenant,user,'b',now)
+    c.execute("UPDATE ls_bookings SET state='cancelled'")
+    with pytest.raises(HTTPException):h.eligible(c,'t','client','b',9500)

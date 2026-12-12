@@ -42,23 +42,23 @@ def test_blogger_whitelists_public_https_links(monkeypatch):
 
 def test_service_routes_have_assets_and_layout():
     pages={
-        "static/index.html":"static/img/channel.webp",
-        "static/journal.html":"static/img/design/editorial-library-20261102.webp",
-        "static/pan.html":"static/img/pan.webp",
+        "static/index.html":"static/lawsearch/images/consultation.webp",
+        "static/journal.html":"static/img/weeklynews-w.svg",
+        "static/pan.html":"static/img/design/lawygo-hero-premium-20261104.webp",
         "static/note.html":"static/img/note.webp",
-        "static/wiki.html":"static/img/design/ly-wiki-scene.svg",
-        "static/pro.html":"static/img/design/ly-pro-scene.svg",
+        "static/wiki.html":"static/logo.svg",
+        "static/pro.html":"static/logo.svg",
         "static/channel.html":"static/img/channel.webp",
         "static/pricing.html":"static/img/design/hero-sunset-20261102.webp",
         "static/partnership.html":"static/img/design/editorial-library-20261102.webp",
         "static/strategy.html":"static/img/design/legal-knowledge-city.webp",
-        "static/payment.html":"static/img/design/hero-seoul-20261102.webp",
+        "static/payment.html":"static/img/design/lawygo-payment-subscription-hero-20261111.webp",
         "static/product.html":"static/img/channel.webp",
     }
     for page,asset in pages.items():
         content=(ROOT/page).read_text(encoding="utf-8")
-        assert "lawygo-refined-20261103.css" in content,page
-        assert "lawygo-delivery-20261103.css" in content,page
+        assert "lawygo-editorial-portal-v8.css" in content,page
+        assert "lawygo-editorial-portal-v8.js" in content,page
         assert ("/"+asset) in content,page
         assert (ROOT/asset).exists(),asset
     css=(ROOT/"static/lawygo-refined-20261103.css").read_text(encoding="utf-8")
@@ -74,8 +74,10 @@ def test_pan_ui_refresh_and_external_links_are_safe():
     js=(ROOT/"static/pan-platform.js").read_text(encoding="utf-8")
     html=(ROOT/"static/pan.html").read_text(encoding="utf-8")
     assert 'fetchContent("all", q)' in js
-    assert 'pan-refresh-feed' in html and 'pan-feed-status' in html
-    assert js.count('pan-refresh-feed')==1
+    published=(ROOT/"static/pan-published-v2-20261108.js").read_text(encoding="utf-8")
+    assert 'pan-posts-reload' in html and 'pan-real-post-count' in html
+    assert "$('pan-posts-reload')?.addEventListener" in published
+    assert "fetchItems(" in published and "noopener noreferrer" in published
     assert 'panTrack(L.id, "profile_open");\n    const end' not in js
     assert "target=\"_blank\"" not in js or "noopener noreferrer" in js
     assert 'LAWYGO_PAN_YOUTUBE_API_KEY' in (ROOT/"pan_discovery_v2.py").read_text(encoding="utf-8")
