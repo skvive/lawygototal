@@ -105,5 +105,5 @@ jobs:
           name: lawsearch-responsive-qa
           path: |
             qa-output/lawsearch/
-            qa-output/LAWSEARCH_TEMPLATE_v1.7.zip
+            qa-output/LAWSEARCH_TEMPLATE_v1.8.zip
           retention-days: 14

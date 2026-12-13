@@ -97,3 +97,28 @@ def test_gateway_backend_secret_distinct(monkeypatch):
     assert h.gateway_secret(cfg) is None
     monkeypatch.setenv('LAWYGO_LS_GATEWAY_BACKEND_SECRET','y'*32)
     assert h.gateway_secret(cfg)==b'y'*32
+
+def test_reference_payment_persistence_and_rollback():
+    c=sqlite3.connect(':memory:',isolation_level=None);c.row_factory=sqlite3.Row
+    c.execute('PRAGMA foreign_keys=ON')
+    c.executescript((ROOT/'migrations/lawsearch_payment_reference.sql').read_text())
+    c.execute("INSERT INTO ls_payment_reference_orders VALUES('t','p','m',25000,'KRW','pending',1)")
+    key=b'qa-only-secret-00000000000000000000'
+    event=dict(event_id='e1',payment_id='p',merchant_id='m',amount=25000,currency='KRW',state='paid')
+    def apply(e,tenant='t',sign=True):
+        raw=json.dumps(e).encode()
+        signature=hmac.new(key,b'1000.'+raw,hashlib.sha256).hexdigest() if sign else 'wrong'
+        return pay.record_reference_event(c,tenant,raw,signature,1000,key,1000)
+    assert apply(event,'other')=='reject'
+    assert apply(event,sign=False)=='reject'
+    assert apply({**event,'amount':25001})=='reject'
+    assert apply({**event,'state':'refunded'})=='reject'
+    assert c.execute('SELECT COUNT(*) FROM ls_payment_reference_events').fetchone()[0]==0
+    assert apply(event)=='paid'
+    assert apply(event)=='duplicate'
+    assert apply({**event,'state':'refunded'})=='reject'
+    assert apply({**event,'event_id':'e2'})=='reject'
+    assert apply({**event,'event_id':'e3','state':'refunded'})=='refunded'
+    assert c.execute('SELECT state FROM ls_payment_reference_orders').fetchone()[0]=='refunded'
+    assert c.execute('SELECT COUNT(*) FROM ls_payment_reference_events').fetchone()[0]==2
+    c.close()
