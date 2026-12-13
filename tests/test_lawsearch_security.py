@@ -60,3 +60,40 @@ def test_notification_and_eligibility_tenant_scope():
         with pytest.raises(HTTPException):h.eligible(c,tenant,user,'b',now)
     c.execute("UPDATE ls_bookings SET state='cancelled'")
     with pytest.raises(HTTPException):h.eligible(c,'t','client','b',9500)
+
+def test_gateway_redeem_replay_and_revocation():
+    c=sqlite3.connect(':memory:');c.row_factory=sqlite3.Row
+    c.executescript("""CREATE TABLE users(id TEXT PRIMARY KEY,tenant,display_name);
+      CREATE TABLE boards(id TEXT PRIMARY KEY,tenant,product,deleted_at);
+      CREATE TABLE posts(id TEXT PRIMARY KEY,tenant,board_id,author_id,product,kind,status,visibility,deleted_at);
+      CREATE TABLE lawyer_verifications(user_id,tenant,status,checked_at,checked_by);
+      INSERT INTO users VALUES('law','t','QA'),('client','t','QA');
+      INSERT INTO boards VALUES('pan','t','pan',NULL);
+      INSERT INTO posts VALUES('p','t','pan','law','pan','profile','published','public',NULL);
+      INSERT INTO lawyer_verifications VALUES('law','t','approved','date','staff');""")
+    for name in ('lawsearch_free_pilot.sql','lawsearch_gateway_redemption.sql'):
+        c.executescript((ROOT/'migrations'/name).read_text())
+    c.executescript("""INSERT INTO ls_enrollments VALUES('t','law','p','approved',1,'staff',1);
+      INSERT INTO ls_slots VALUES('s','t','law',10000,'video',15,'open');
+      INSERT INTO ls_bookings VALUES('b','t','s','client','law','r','reserved',1,1);""")
+    key=b'x'*32;r=h.eligible(c,'t','client','b',9500)
+    token=h.issue(c,key,'t','client',r,9500)
+    with pytest.raises(HTTPException):h.redeem(c,key,'t',token,9500,True)
+    with pytest.raises(HTTPException):h.redeem(c,key,'other',token,9500)
+    with pytest.raises(HTTPException):h.redeem(c,key,'t',token+'a',9500)
+    lease=h.redeem(c,key,'t',token,9500)
+    assert lease['role']=='client' and lease['lease_until']==9515
+    assert 'client'!=lease['sub'] and 'b'!=lease['room']
+    with pytest.raises(HTTPException):h.redeem(c,key,'t',token,9501)
+    assert h.redeem(c,key,'t',token,9601,True)['lease_until']==9616
+    expired=h.issue(c,key,'t','client',r,9600)
+    with pytest.raises(HTTPException):h.redeem(c,key,'t',expired,9660)
+    c.execute("UPDATE ls_bookings SET state='cancelled'")
+    with pytest.raises(HTTPException):h.redeem(c,key,'t',token,9602,True)
+    c.close()
+def test_gateway_backend_secret_distinct(monkeypatch):
+    cfg=('https://example.invalid/lawsearch/join',b'x'*32)
+    monkeypatch.setenv('LAWYGO_LS_GATEWAY_BACKEND_SECRET','x'*32)
+    assert h.gateway_secret(cfg) is None
+    monkeypatch.setenv('LAWYGO_LS_GATEWAY_BACKEND_SECRET','y'*32)
+    assert h.gateway_secret(cfg)==b'y'*32
