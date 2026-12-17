@@ -1,0 +1,317 @@
+{
+  "schema": 1,
+  "items": [
+    {
+      "id": "0721",
+      "answer": "근로계약서와 급여명세서, 지급일별 계좌 입금 기록, 실제 근무 기록을 대조하세요. 세전 약정 임금과 실제 지급액, 미지급 수당을 구분하고 퇴직 여부와 날짜를 확인합니다. 근로기준법 제36조와 제43조의 적용 관계를 상담에서 검토하세요.",
+      "source_urls": [
+        "https://www.law.go.kr/LSW/lsInfoP.do?ancYnChk=0&chrClsCd=010202&efYd=20261008&lsiSeq=285279",
+        "https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1012792931"
+      ],
+      "status": "draft",
+      "review_required": true,
+      "reviewed_by": null,
+      "public": false,
+      "source_checked_on": "2026-12-17"
+    },
+    {
+      "id": "0722",
+      "answer": "임금·노동 분쟁을 다루는 전문가에게 근로자성, 임금의 지급기일, 체불액 산정, 노동관서 진정 및 민사 절차를 상담할 수 있는지 확인하세요. 변호사 전문분야 등록과 실제 업무 범위는 공식 자료로 별도 검증합니다.",
+      "source_urls": [
+        "https://www.law.go.kr/LSW/lsInfoP.do?ancYnChk=0&chrClsCd=010202&efYd=20261008&lsiSeq=285279",
+        "https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1012792931"
+      ],
+      "status": "draft",
+      "review_required": true,
+      "reviewed_by": null,
+      "public": false,
+      "source_checked_on": "2026-12-17"
+    },
+    {
+      "id": "0723",
+      "answer": "입사일, 계약 변경일, 근무 기간, 월별 약정액·지급일·실제 입금액, 퇴직일, 회사의 지급 약속을 시간순으로 정리하세요. 임금과 비용 정산을 구분하고 각 항목에 원본 증거를 연결합니다.",
+      "source_urls": [
+        "https://www.law.go.kr/LSW/lsInfoP.do?ancYnChk=0&chrClsCd=010202&efYd=20261008&lsiSeq=285279",
+        "https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1012792931"
+      ],
+      "status": "draft",
+      "review_required": true,
+      "reviewed_by": null,
+      "public": false,
+      "source_checked_on": "2026-12-17"
+    },
+    {
+      "id": "0724",
+      "answer": "통지 기관, 문서번호, 제출 기한, 대상 근무기간 및 미지급 항목을 확인하세요. 회사의 정산 통보라면 세전 금액과 공제 내역, 이미 지급된 금액을 비교합니다. 통지 효력이나 불복 기한은 문서별로 검토합니다.",
+      "source_urls": [
+        "https://www.law.go.kr/LSW/lsInfoP.do?ancYnChk=0&chrClsCd=010202&efYd=20261008&lsiSeq=285279",
+        "https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1012792931"
+      ],
+      "status": "draft",
+      "review_required": true,
+      "reviewed_by": null,
+      "public": false,
+      "source_checked_on": "2026-12-17"
+    },
+    {
+      "id": "0725",
+      "answer": "국가법령정보센터에서 사건 당시 근로기준법 제36조 및 제43조를 확인하세요. 퇴직 시 금품 청산은 원칙적으로 14일 이내이며 특별한 사정에 따른 당사자 합의 여부를 확인해야 합니다. 관할 노동관서와 청구 기한은 별도로 확인합니다.",
+      "source_urls": [
+        "https://www.law.go.kr/LSW/lsInfoP.do?ancYnChk=0&chrClsCd=010202&efYd=20261008&lsiSeq=285279",
+        "https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1012792931"
+      ],
+      "status": "draft",
+      "review_required": true,
+      "reviewed_by": null,
+      "public": false,
+      "source_checked_on": "2026-12-17"
+    },
+    {
+      "id": "0726",
+      "answer": "상담료에 체불액 산정, 증거 검토, 진정 대리, 민사 청구 또는 집행이 포함되는지 구분해 문의하세요. 법정 지원이나 무료 상담 적용 여부와 별도 수임 비용을 확인하고 실제 견적 없이 비용을 확정하지 않습니다.",
+      "source_urls": [
+        "https://www.law.go.kr/LSW/lsInfoP.do?ancYnChk=0&chrClsCd=010202&efYd=20261008&lsiSeq=285279",
+        "https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1012792931"
+      ],
+      "status": "draft",
+      "review_required": true,
+      "reviewed_by": null,
+      "public": false,
+      "source_checked_on": "2026-12-17"
+    },
+    {
+      "id": "0727",
+      "answer": "계약서의 임금 구성·지급일, 근로시간과 수당 약정, 급여명세서의 공제 및 지급 항목을 확인하세요. 실제 근무와 약정 내용이 다르면 변경 경위와 기록을 정리하고 적법한 공제인지 검토합니다.",
+      "source_urls": [
+        "https://www.law.go.kr/LSW/lsInfoP.do?ancYnChk=0&chrClsCd=010202&efYd=20261008&lsiSeq=285279",
+        "https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1012792931"
+      ],
+      "status": "draft",
+      "review_required": true,
+      "reviewed_by": null,
+      "public": false,
+      "source_checked_on": "2026-12-17"
+    },
+    {
+      "id": "0728",
+      "answer": "급여명세서, 계좌거래 내역, 근태기록과 지급 독촉의 원본을 안전하게 보관하세요. 계좌번호 등 불필요한 정보는 제출 사본에서 가리고, 회사 시스템 자료는 적법하게 취득한 범위에서 사용합니다.",
+      "source_urls": [
+        "https://www.law.go.kr/LSW/lsInfoP.do?ancYnChk=0&chrClsCd=010202&efYd=20261008&lsiSeq=285279",
+        "https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1012792931"
+      ],
+      "status": "draft",
+      "review_required": true,
+      "reviewed_by": null,
+      "public": false,
+      "source_checked_on": "2026-12-17"
+    },
+    {
+      "id": "0729",
+      "answer": "회사에 문의할 때 미지급 항목·기간·지급기일과 확인 가능한 금액을 나누어 정리하세요. 지급 예정일과 산정 근거를 확인하는 방법, 서면 확인 및 지급기한 연장 합의의 효과를 상담에서 검토합니다.",
+      "source_urls": [
+        "https://www.law.go.kr/LSW/lsInfoP.do?ancYnChk=0&chrClsCd=010202&efYd=20261008&lsiSeq=285279",
+        "https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1012792931"
+      ],
+      "status": "draft",
+      "review_required": true,
+      "reviewed_by": null,
+      "public": false,
+      "source_checked_on": "2026-12-17"
+    },
+    {
+      "id": "0730",
+      "answer": "합의 시에는 미지급 금액, 지급일, 분할 지급 조건과 추가 청구에 미치는 영향을 확인합니다. 노동관서 진정과 민사 절차는 목적과 집행 가능성이 다를 수 있으므로 사건 자료와 사업주 지급 능력 등을 검토합니다.",
+      "source_urls": [
+        "https://www.law.go.kr/LSW/lsInfoP.do?ancYnChk=0&chrClsCd=010202&efYd=20261008&lsiSeq=285279",
+        "https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1012792931"
+      ],
+      "status": "draft",
+      "review_required": true,
+      "reviewed_by": null,
+      "public": false,
+      "source_checked_on": "2026-12-17"
+    },
+    {
+      "id": "0731",
+      "answer": "국가법령정보센터에서 근로기준법 제36조·제43조·관련 시효 규정을 발생 시점 기준으로 확인하세요. 판례는 대법원 종합법률정보에서 임금성, 근로자성, 공제, 체불 등 쟁점별로 찾고 사실관계를 비교합니다.",
+      "source_urls": [
+        "https://www.law.go.kr/LSW/lsInfoP.do?ancYnChk=0&chrClsCd=010202&efYd=20261008&lsiSeq=285279",
+        "https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1012792931"
+      ],
+      "status": "draft",
+      "review_required": true,
+      "reviewed_by": null,
+      "public": false,
+      "source_checked_on": "2026-12-17"
+    },
+    {
+      "id": "0732",
+      "answer": "상담 후 확정 가능한 체불액, 지급 의무자, 증거 부족 항목, 법적 기한, 관할, 진정 또는 청구 비용을 확인하세요. 지급 약속만으로 권리 행사가 보장되는 것은 아니므로 다음 조치와 보전 필요성을 정리합니다.",
+      "source_urls": [
+        "https://www.law.go.kr/LSW/lsInfoP.do?ancYnChk=0&chrClsCd=010202&efYd=20261008&lsiSeq=285279",
+        "https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1012792931"
+      ],
+      "status": "draft",
+      "review_required": true,
+      "reviewed_by": null,
+      "public": false,
+      "source_checked_on": "2026-12-17"
+    },
+    {
+      "id": "0733",
+      "answer": "입사·퇴직일 자료, 근로계약서, 주 소정근로시간, 퇴직 전 3개월 임금명세서, 상여금·휴직 자료 및 퇴직연금 가입 내역을 준비하세요. 적용 제도가 퇴직금인지 DB·DC 퇴직연금인지부터 구분합니다.",
+      "source_urls": [
+        "https://www.law.go.kr/lsInfoP.do?efYd=20260701&lsiSeq=284455",
+        "https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1033846203"
+      ],
+      "status": "draft",
+      "review_required": true,
+      "reviewed_by": null,
+      "public": false,
+      "source_checked_on": "2026-12-17"
+    },
+    {
+      "id": "0734",
+      "answer": "노동·퇴직급여 경험이 있는 전문가에게 계속근로기간, 근로자성, 근로시간, 평균임금과 통상임금 하한, 퇴직연금 부담금의 검토 범위를 문의하세요. 실제 제도와 기록을 확인하기 전 지급액을 확정하지 않습니다.",
+      "source_urls": [
+        "https://www.law.go.kr/lsInfoP.do?efYd=20260701&lsiSeq=284455",
+        "https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1033846203"
+      ],
+      "status": "draft",
+      "review_required": true,
+      "reviewed_by": null,
+      "public": false,
+      "source_checked_on": "2026-12-17"
+    },
+    {
+      "id": "0735",
+      "answer": "입사·계약 갱신·휴직·근로시간 변경·퇴직 날짜를 정리하고, 임금 지급 및 연금 납입 내역을 연결하세요. 중간정산이나 사업주 변경이 있었다면 그 시점과 근거 문서를 구분합니다.",
+      "source_urls": [
+        "https://www.law.go.kr/lsInfoP.do?efYd=20260701&lsiSeq=284455",
+        "https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1033846203"
+      ],
+      "status": "draft",
+      "review_required": true,
+      "reviewed_by": null,
+      "public": false,
+      "source_checked_on": "2026-12-17"
+    },
+    {
+      "id": "0736",
+      "answer": "퇴직급여 정산서나 연금 통지의 제도 유형, 가입기간, 산정기준 임금, 납입액, 지급 예정일과 계좌 안내를 확인하세요. 퇴직금 산식과 DC 부담금 산식은 서로 다르므로 혼용하지 않습니다.",
+      "source_urls": [
+        "https://www.law.go.kr/lsInfoP.do?efYd=20260701&lsiSeq=284455",
+        "https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1033846203"
+      ],
+      "status": "draft",
+      "review_required": true,
+      "reviewed_by": null,
+      "public": false,
+      "source_checked_on": "2026-12-17"
+    },
+    {
+      "id": "0737",
+      "answer": "퇴직급여법 제4조·제8조·제9조를 사건 당시 버전으로 확인하세요. 퇴직금 지급 요건, 계속근로기간과 평균임금, 원칙적 지급기한 및 예외를 구체적 자료와 함께 검토합니다. 고용노동부 계산기는 참고용입니다.",
+      "source_urls": [
+        "https://www.law.go.kr/lsInfoP.do?efYd=20260701&lsiSeq=284455",
+        "https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1033846203"
+      ],
+      "status": "draft",
+      "review_required": true,
+      "reviewed_by": null,
+      "public": false,
+      "source_checked_on": "2026-12-17"
+    },
+    {
+      "id": "0738",
+      "answer": "상담 범위에 퇴직금 계산, 평균임금 제외기간 검토, 연금 납입 내역 대조, 지급 청구 또는 진정이 포함되는지 확인하세요. 상담 비용과 대리 비용을 구별하고 법정 금액과 수임료를 혼동하지 않습니다.",
+      "source_urls": [
+        "https://www.law.go.kr/lsInfoP.do?efYd=20260701&lsiSeq=284455",
+        "https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1033846203"
+      ],
+      "status": "draft",
+      "review_required": true,
+      "reviewed_by": null,
+      "public": false,
+      "source_checked_on": "2026-12-17"
+    },
+    {
+      "id": "0739",
+      "answer": "근로계약서와 퇴직연금 규약, 가입 확인서, 사업주 납입 내역, 중간정산 서류 및 퇴직 정산표를 비교하세요. 계약 명칭만으로 계속근로기간이나 퇴직급여 지급 의무가 정해지지는 않습니다.",
+      "source_urls": [
+        "https://www.law.go.kr/lsInfoP.do?efYd=20260701&lsiSeq=284455",
+        "https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1033846203"
+      ],
+      "status": "draft",
+      "review_required": true,
+      "reviewed_by": null,
+      "public": false,
+      "source_checked_on": "2026-12-17"
+    },
+    {
+      "id": "0740",
+      "answer": "근로계약서, 급여명세서, 퇴직 통지와 퇴직연금 거래명세의 원본을 보존하세요. 개인정보가 포함된 계좌 정보는 불필요한 제출을 피하고 자료별 작성일과 발급 주체를 기록합니다.",
+      "source_urls": [
+        "https://www.law.go.kr/lsInfoP.do?efYd=20260701&lsiSeq=284455",
+        "https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1033846203"
+      ],
+      "status": "draft",
+      "review_required": true,
+      "reviewed_by": null,
+      "public": false,
+      "source_checked_on": "2026-12-17"
+    },
+    {
+      "id": "0741",
+      "answer": "회사에는 적용 퇴직급여제도, 산정 근속기간, 평균임금 계산표, 연금 납입 및 지급 예정일을 확인하는 방법을 상담하세요. 지급기한 연장이나 정산 합의에 서명하기 전 권리 범위를 검토합니다.",
+      "source_urls": [
+        "https://www.law.go.kr/lsInfoP.do?efYd=20260701&lsiSeq=284455",
+        "https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1033846203"
+      ],
+      "status": "draft",
+      "review_required": true,
+      "reviewed_by": null,
+      "public": false,
+      "source_checked_on": "2026-12-17"
+    },
+    {
+      "id": "0742",
+      "answer": "합의서에는 퇴직급여 종류, 산정액, 지급기일, 실제 지급 방식과 남은 청구 여부를 명확히 확인해야 합니다. 진정·민사 절차와 퇴직연금 사업자 문의의 역할은 제도 및 분쟁 유형별로 구분합니다.",
+      "source_urls": [
+        "https://www.law.go.kr/lsInfoP.do?efYd=20260701&lsiSeq=284455",
+        "https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1033846203"
+      ],
+      "status": "draft",
+      "review_required": true,
+      "reviewed_by": null,
+      "public": false,
+      "source_checked_on": "2026-12-17"
+    },
+    {
+      "id": "0743",
+      "answer": "국가법령정보센터에서 퇴직급여법 제4조·제8조·제9조와 근로기준법 평균임금 정의를 조회하세요. 판례는 계속근로기간, 평균임금, 통상임금, 근로자성 쟁점으로 찾아 구체적 사실관계와 시행일을 대조합니다.",
+      "source_urls": [
+        "https://www.law.go.kr/lsInfoP.do?efYd=20260701&lsiSeq=284455",
+        "https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1033846203"
+      ],
+      "status": "draft",
+      "review_required": true,
+      "reviewed_by": null,
+      "public": false,
+      "source_checked_on": "2026-12-17"
+    },
+    {
+      "id": "0744",
+      "answer": "상담 후 지급 요건, 제도 유형, 산정 대상 기간, 계산 기준과 자료 누락, 지급 기한, 실제 청구 상대방을 확인하세요. 추정치와 확정 계산을 분리하고 퇴직소득세 및 연금 계좌 관련 사항도 별도로 검토합니다.",
+      "source_urls": [
+        "https://www.law.go.kr/lsInfoP.do?efYd=20260701&lsiSeq=284455",
+        "https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1033846203"
+      ],
+      "status": "draft",
+      "review_required": true,
+      "reviewed_by": null,
+      "public": false,
+      "source_checked_on": "2026-12-17"
+    }
+  ]
+}
