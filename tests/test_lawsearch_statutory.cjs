@@ -1,0 +1,4 @@
+const {test}=require('node:test');const assert=require('node:assert/strict');const {referenceCalculate:c}=require('../static/b2c/statutory-preview.js');
+test('five default calculations',()=>{for(const [id,v,expected] of [["overtime",{"p":12000,"n":10},180000],["average",{"p":9000000,"n":90,"a":110000},110000],["severance",{"p":100000,"n":730},6000000],["vat",{"p":1000000},1100000],["rent",{"p":1000000},1050000]])assert.equal(c(id,v,true),expected)});
+test('ordinary wage floor and eligibility',()=>{assert.equal(c('average',{p:9000000,n:90,a:90000},true),100000);assert.throws(()=>c('severance',{p:100000,n:364},true));assert.throws(()=>c('average',{p:1,n:0,a:1},true));});
+test('strict acknowledgement and numeric input',()=>{for(const [id,v,ok] of [['vat',{p:1},false],['vat',{p:-1},true],['vat',{p:NaN},true],['vat',{p:1.5},true],['vat',{p:1,extra:1},true],['__proto__',{},true]])assert.throws(()=>c(id,v,ok));});

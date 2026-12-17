@@ -1,0 +1,341 @@
+{
+  "base": "aee647573ca66ef7f99cd2e072338c1fa52cd57b",
+  "scope": "metadata only; visual and rights QA pending",
+  "count": 63,
+  "unique_blobs": 57,
+  "duplicate_groups": [
+    [
+      "static/img/channel.png",
+      "static/img/editorial/journal-lead.jpg",
+      "static/img/editorial/journal-side.jpg",
+      "static/img/wiki.png"
+    ],
+    [
+      "static/img/editorial/pan-blog-1.png",
+      "static/img/editorial/pan-blog-2.png",
+      "static/img/pan.png"
+    ],
+    [
+      "static/img/journal/hero-markets.jpg",
+      "static/img/note.png"
+    ]
+  ],
+  "assets": [
+    {
+      "path": "static/brand/icon-16.png",
+      "sha": "ebcdb61014f6c4332b367e0cbebe764a9d21f9fa",
+      "size": 565
+    },
+    {
+      "path": "static/brand/icon-192.png",
+      "sha": "a95f2c1bc9defbab3d5e66aacbb5dc228d7f655c",
+      "size": 21468
+    },
+    {
+      "path": "static/brand/icon-32.png",
+      "sha": "5c7ce1df56ff44a45861c072c97633f2d1dfa042",
+      "size": 1411
+    },
+    {
+      "path": "static/brand/icon-512.png",
+      "sha": "7233e04aff136519581de9f6af2bfcc86970f811",
+      "size": 104477
+    },
+    {
+      "path": "static/brand/lawygo-mark-flat-20261124.svg",
+      "sha": "a1225c2b2455e66728b95e7361b6cad621d12023",
+      "size": 592
+    },
+    {
+      "path": "static/brand/mark-512.png",
+      "sha": "d70e5bd211defa59e31ae376d324cdf3a3e76e30",
+      "size": 131832
+    },
+    {
+      "path": "static/favicon.ico",
+      "sha": "00abdb946194a6881c78d016a117497ba03f2f9d",
+      "size": 22108
+    },
+    {
+      "path": "static/img/channel.png",
+      "sha": "198dd8023702aee8fb24f86941e13bff7962f3e0",
+      "size": 229737
+    },
+    {
+      "path": "static/img/channel.webp",
+      "sha": "6369488beefc7ea016260c308e4815379523ff05",
+      "size": 35498
+    },
+    {
+      "path": "static/img/design/ai-channel-desk.svg",
+      "sha": "63d1148e1ccada537fa20ceb5e47617562103a34",
+      "size": 2135
+    },
+    {
+      "path": "static/img/design/ai-note-visual.svg",
+      "sha": "7453af1a694f44675a987753943435930f01bf38",
+      "size": 3127
+    },
+    {
+      "path": "static/img/design/ai-partnership.svg",
+      "sha": "d4c22672555217fd750a2c3055e1dfb1e276d6bb",
+      "size": 1604
+    },
+    {
+      "path": "static/img/design/ai-pro-visual.svg",
+      "sha": "b8e554513a43caf6c353e56ef95342f7d6958269",
+      "size": 3127
+    },
+    {
+      "path": "static/img/design/ai-subscription.svg",
+      "sha": "24f2356617749dec05d9dcd3a454562072987489",
+      "size": 1832
+    },
+    {
+      "path": "static/img/design/ai-wiki-visual.svg",
+      "sha": "9083174baa12db924f5fa4f3eb3a88de3b4a9996",
+      "size": 1767
+    },
+    {
+      "path": "static/img/design/editorial-library-20261102.webp",
+      "sha": "28b0b14ea8ad05b540bc9c3eaf3bb96625aa17d9",
+      "size": 28042
+    },
+    {
+      "path": "static/img/design/hero-seoul-20261102.webp",
+      "sha": "04388f0cea6df0f4d8b03eee8097e31e89afba52",
+      "size": 61312
+    },
+    {
+      "path": "static/img/design/hero-sunset-20261102.webp",
+      "sha": "93812faed6089369d79238ea58086bcca4f85db3",
+      "size": 66540
+    },
+    {
+      "path": "static/img/design/lawygo-editorial-v5.webp",
+      "sha": "bb70d22742dfd724a61886f73cf4f422d6dbe257",
+      "size": 89120
+    },
+    {
+      "path": "static/img/design/lawygo-hero-premium-20261104.png",
+      "sha": "ff47276e2a1318ef5b19c7d2502c1a282026f0c7",
+      "size": 2010308
+    },
+    {
+      "path": "static/img/design/lawygo-hero-premium-20261104.webp",
+      "sha": "e8bdbf67cb0f2b42e00a299adaaeb86c3ac3ed49",
+      "size": 48558
+    },
+    {
+      "path": "static/img/design/lawygo-hero-v5.webp",
+      "sha": "7b3e605b528f780d2cf39b762840080b3b7b85a6",
+      "size": 95594
+    },
+    {
+      "path": "static/img/design/lawygo-journal-courthouse-hero-20261121.webp",
+      "sha": "30d23b1cd686ea4c005d68c97ad63f3c2bfa22ec",
+      "size": 99328
+    },
+    {
+      "path": "static/img/design/lawygo-journal-v5.webp",
+      "sha": "65f1e8e05a52eca582e8011137b8b1ca723ca850",
+      "size": 42286
+    },
+    {
+      "path": "static/img/design/lawygo-journal-v6.webp",
+      "sha": "e26fb9590042dd0c8065683c5b7d2dd89806e27f",
+      "size": 78500
+    },
+    {
+      "path": "static/img/design/lawygo-note-v5.webp",
+      "sha": "17164a7fd5efc99b4a0125c97515b5b734825e42",
+      "size": 36502
+    },
+    {
+      "path": "static/img/design/lawygo-note-v6.webp",
+      "sha": "3203294889c23d50655b93260dc4dc44d7897de7",
+      "size": 55424
+    },
+    {
+      "path": "static/img/design/lawygo-pan-v5.webp",
+      "sha": "70f33a92e7b63cbe832498ade97007dd16ea4266",
+      "size": 42320
+    },
+    {
+      "path": "static/img/design/lawygo-pan-v6.webp",
+      "sha": "7835fa6bf7e475c012b162ef30d6a5458e753bbd",
+      "size": 60628
+    },
+    {
+      "path": "static/img/design/lawygo-payment-subscription-hero-20261111.webp",
+      "sha": "ee48a16e5fe68bcf786968d3470ea32c6171f455",
+      "size": 265606
+    },
+    {
+      "path": "static/img/design/lawygo-pro-courthouse-fullbleed-20261111.svg",
+      "sha": "1b7d4b486774e686a9f4ddcec24f7e6bfa13d461",
+      "size": 5580
+    },
+    {
+      "path": "static/img/design/lawygo-pro-v5.webp",
+      "sha": "6dcbe9ad0c00157904e00f25a9896047200ff232",
+      "size": 57396
+    },
+    {
+      "path": "static/img/design/lawygo-pro-v6.webp",
+      "sha": "fefc3ae372b196d17e24094d9fd8d6019098b60e",
+      "size": 60784
+    },
+    {
+      "path": "static/img/design/lawygo-wiki-v5.webp",
+      "sha": "688dce68851b921bcdc5c55178e8e91bed9a4254",
+      "size": 58364
+    },
+    {
+      "path": "static/img/design/lawygo-wiki-v6.webp",
+      "sha": "33c9b1dcbe7bcacccd4a6dd97f13367cec3081c3",
+      "size": 80260
+    },
+    {
+      "path": "static/img/design/legal-knowledge-city.webp",
+      "sha": "037951005968ea6c8bbde9c788e105e72a10f616",
+      "size": 105800
+    },
+    {
+      "path": "static/img/design/ly-journal-scene.svg",
+      "sha": "5420e1fd5ccda38e86a5deb16a882ddf6d7a8f4c",
+      "size": 2920
+    },
+    {
+      "path": "static/img/design/ly-note-scene.svg",
+      "sha": "fcfa8e140ecc13f9907d420beb34a49a8f882f3b",
+      "size": 4595
+    },
+    {
+      "path": "static/img/design/ly-pan-scene.svg",
+      "sha": "2d52e9b033c7dc07bd0cf5552fdb26766415c0bd",
+      "size": 4422
+    },
+    {
+      "path": "static/img/design/ly-pro-scene.svg",
+      "sha": "4ff4b79b3d6ed43509809f1b511fdd4b7e157c82",
+      "size": 4249
+    },
+    {
+      "path": "static/img/design/ly-total-scene.svg",
+      "sha": "daecca0f2e1d69a67d85835412f26b7eae4c0d78",
+      "size": 4013
+    },
+    {
+      "path": "static/img/design/ly-wiki-scene.svg",
+      "sha": "ad7df03136a489e9aab8c81f630298759a43bbb0",
+      "size": 2893
+    },
+    {
+      "path": "static/img/design/pan-blog-20261102.webp",
+      "sha": "ae6c6d6e08042641c1fd98304e2db76d243b48ce",
+      "size": 20552
+    },
+    {
+      "path": "static/img/editorial/journal-lead.jpg",
+      "sha": "198dd8023702aee8fb24f86941e13bff7962f3e0",
+      "size": 229737
+    },
+    {
+      "path": "static/img/editorial/journal-side.jpg",
+      "sha": "198dd8023702aee8fb24f86941e13bff7962f3e0",
+      "size": 229737
+    },
+    {
+      "path": "static/img/editorial/pan-blog-1.png",
+      "sha": "6bce6d420829d178429356720526fa20d2fb2779",
+      "size": 216235
+    },
+    {
+      "path": "static/img/editorial/pan-blog-2.png",
+      "sha": "6bce6d420829d178429356720526fa20d2fb2779",
+      "size": 216235
+    },
+    {
+      "path": "static/img/journal/hero-korea.jpg",
+      "sha": "a977750e52886bb1a44a290c0e37861422f82b8a",
+      "size": 339732
+    },
+    {
+      "path": "static/img/journal/hero-markets.jpg",
+      "sha": "ff65e17b2893af3ac22b1dce853cc0cce3a82512",
+      "size": 386451
+    },
+    {
+      "path": "static/img/note.png",
+      "sha": "ff65e17b2893af3ac22b1dce853cc0cce3a82512",
+      "size": 386451
+    },
+    {
+      "path": "static/img/note.webp",
+      "sha": "ef450be2faf0e1fbc69e63c17005c566da3de01e",
+      "size": 43964
+    },
+    {
+      "path": "static/img/pan.png",
+      "sha": "6bce6d420829d178429356720526fa20d2fb2779",
+      "size": 216235
+    },
+    {
+      "path": "static/img/pan.webp",
+      "sha": "fcda2f8ba340e56739312badc131244e540e3b77",
+      "size": 40286
+    },
+    {
+      "path": "static/img/weeklynews-w.svg",
+      "sha": "e12165454062a30715ce875de8fcfb72e1ef7662",
+      "size": 364
+    },
+    {
+      "path": "static/img/wiki.png",
+      "sha": "198dd8023702aee8fb24f86941e13bff7962f3e0",
+      "size": 229737
+    },
+    {
+      "path": "static/img/wiki.webp",
+      "sha": "10af43e59cb20391cf9a8d473eab8c12845a5d73",
+      "size": 37104
+    },
+    {
+      "path": "static/logo.svg",
+      "sha": "f51b014cf1f629007130fd8788defd036e7ac48f",
+      "size": 208848
+    },
+    {
+      "path": "static/og-image.jpg",
+      "sha": "567636859796b5ab135e228604e6977a2854bae0",
+      "size": 70054
+    },
+    {
+      "path": "static/og-journal.jpg",
+      "sha": "9f836c96029f0fa483acbddb4643999661339cb8",
+      "size": 79028
+    },
+    {
+      "path": "static/og-note.jpg",
+      "sha": "0c917d246c881ce42c2c11052592eba277d29af6",
+      "size": 72580
+    },
+    {
+      "path": "static/og-pan.jpg",
+      "sha": "3acccf3e7c6937b73d5edf9451267677f2fcde87",
+      "size": 74119
+    },
+    {
+      "path": "static/og-pro.jpg",
+      "sha": "4384d0e3018540eaa3e04faef73dd8b13e2164c8",
+      "size": 71937
+    },
+    {
+      "path": "static/og-wiki.jpg",
+      "sha": "5fbe8eee2dcd22bb49ba15a20d7d1be7865d7337",
+      "size": 71286
+    }
+  ],
+  "new_images": 0
+}

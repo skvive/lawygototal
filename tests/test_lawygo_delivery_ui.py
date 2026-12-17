@@ -16,7 +16,7 @@ def read(path):
 def test_delivery_styles_and_images_exist_on_all_pages():
     for page in PUBLIC:
         html=read(page)
-        assert 'href="/static/lawygo-delivery-20261103.css?v=20261105-designrefresh3"' in html, page
+        assert 'href="/static/lawygo-editorial-portal-v8.css?v=20261121-pan-note-ko-v13"' in html, page
         assert '<main' in html, page
         for src in re.findall(r'<img\b[^>]*\bsrc=["\'](/static/[^"\']+)["\']', html, re.I):
             assert (ROOT / src.lstrip("/")).is_file(), (page, src)
@@ -28,8 +28,9 @@ def test_delivery_styles_and_images_exist_on_all_pages():
 
 def test_home_has_distinct_real_media_and_clickable_services():
     html=read("static/index.html")
-    for src in ("/static/img/channel.webp","/static/img/wiki.webp","/static/img/pan.webp",
-                "/static/img/note.webp","/static/img/design/legal-knowledge-city.webp"):
+    for src in ("/static/lawsearch/images/consultation.webp","/static/img/design/lawygo-wiki-v6.webp",
+                "/static/img/design/lawygo-pan-v6.webp","/static/img/design/lawygo-note-v6.webp",
+                "/static/img/design/lawygo-pro-v6.webp"):
         assert src in html
     for path in ('/journal','/p/wiki','/p/pan','/p/note','/pro'):
         assert f'href="{path}"' in html
@@ -53,12 +54,13 @@ def test_wiki_no_results_are_visual_but_no_private_docs():
 
 def test_pro_link_opens_external_system_separately():
     html=read("static/pro.html")
-    assert "https://www.lawygo.com/login?utm_source=chatgpt.com" in html
+    assert 'href="https://lawygo.com"' in html and 'href="https://www.lawygo.com/"' in html
     assert 'target="_blank" rel="noopener noreferrer"' in html
 
 def test_pan_discovery_not_fake_live_when_keys_missing():
     html=read("static/pan.html")
-    js=read("static/pan-platform.js")
-    assert "pan-feed-status" in html
-    assert "실제 게시물" in js or "연결된" in js
-    assert "showSourceEmpty" in js
+    js=read("static/pan-published-v2-20261108.js")
+    assert "pan-real-post-count" in html
+    assert "실제 게시물" in js
+    assert "이 출처에 해당하는 법률 게시물이 없습니다." in js
+    assert "소스 연결 확인 필요" in js

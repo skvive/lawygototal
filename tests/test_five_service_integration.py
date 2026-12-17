@@ -54,10 +54,13 @@ class FiveServiceIntegrationTest(unittest.TestCase):
         self.assertFalse(_is_legal_topic({"title": "패션 룩북과 쇼핑 신상품", "summary": "생활용품 할인과 이벤트"}))
         self.assertFalse(_is_legal_topic({"title": "", "summary": ""}))
         pan = read("static/pan.html")
-        self.assertIn('id="pan-legal-live"', pan)
-        self.assertIn('id="pan-legal-live-feed"', pan)
-        self.assertIn('id="pan-legal-player"', pan)
-        self.assertIn('id="pan-legal-player-close"', pan)
+        # The retained v13 feed uses the accessible post detail dialog instead of the former inline player.
+        for ident in ("pan-featured-cards","pan-real-post-grid","pan-post-detail","pan-detail-close","pan-posts-reload"):
+            self.assertIn(f'id="{ident}"', pan)
+        script = read("static/pan-published-v2-20261108.js")
+        self.assertIn("youtube-nocookie.com/embed/", script)
+        self.assertIn("root.replaceChildren()", script)
+        self.assertIn("dialog.showModal()", script)
 
     def test_pro_korean_guide_preserves_external_product_link(self):
         pro = read("static/pro.html")

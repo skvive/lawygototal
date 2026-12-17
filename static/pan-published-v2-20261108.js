@@ -192,6 +192,7 @@
   const closeDetail = (updateUrl = true) => {
     const dia=$('pan-post-detail');
     if (dia?.open) dia.close();
+    $('pan-detail-body')?.replaceChildren(); // Stop embedded playback on close.
     activeDetail=null;
     if (updateUrl) clearDetailUrl();
   };
@@ -318,7 +319,7 @@
   $('pan-posts-reload')?.addEventListener('click',()=>fetchItems(new URLSearchParams(location.search).get('q')||''));
   $('pan-detail-close')?.addEventListener('click',()=>closeDetail());
   $('pan-post-detail')?.addEventListener('click',e=>{if(e.target===$('pan-post-detail'))closeDetail()});
-  $('pan-post-detail')?.addEventListener('close',()=>{activeDetail=null;clearDetailUrl();});
+  $('pan-post-detail')?.addEventListener('close',()=>{activeDetail=null;$('pan-detail-body')?.replaceChildren();clearDetailUrl();});
   window.addEventListener('popstate',()=>{
     const id=new URLSearchParams(location.search).get('post');
     if (!id) closeDetail(false);

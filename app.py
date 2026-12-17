@@ -786,6 +786,31 @@ def newsletter_studio():
 @app.get('/dashboard')
 def dashboard_page():
     return FileResponse(ROOT/'static'/'dashboard.html', headers={'X-Robots-Tag': 'noindex, nofollow'})
+@app.get('/p/lawsearch', include_in_schema=False)
+@app.get('/lawsearch', include_in_schema=False)
+def lawsearch_home():
+    return FileResponse(ROOT/'static'/'lawsearch'/'index.html', headers={'X-Robots-Tag':'noindex, nofollow','Cache-Control':'private, no-store'})
+
+@app.get('/p/lawsearch/{page}', include_in_schema=False)
+def lawsearch_page(page: str):
+    if page not in {'lawyers','check','booking','archive','guides','partners'}:
+        err(404,'서비스가 없습니다.')
+    return FileResponse(ROOT/'static'/'lawsearch'/(page+'.html'), headers={'X-Robots-Tag':'noindex, nofollow','Cache-Control':'private, no-store'})
+
+@app.get('/api/lawsearch/status')
+def lawsearch_status(response: Response):
+    response.headers['Cache-Control'] = 'private, no-store'
+    import lawsearch_directory
+    return {'directory_enabled': lawsearch_directory.enabled(), 'booking_enabled': False, 'payment_enabled': False, 'wiki_publication_enabled': False}
+
+@app.get('/api/lawsearch/lawyers')
+def lawsearch_lawyers(response: Response, db=Depends(database), limit: int=Query(60, ge=1, le=60)):
+    import lawsearch_directory
+    response.headers['Cache-Control'] = 'private, no-store'
+    if not lawsearch_directory.enabled():
+        return {'items': [], 'enabled': False}
+    return {'items': lawsearch_directory.public_profiles(db, DEFAULT_TENANT, limit), 'enabled': True}
+
 @app.get('/p/{product}')
 def product_page(product:str):
     if product not in PRODUCTS:err(404,'서비스가 없습니다.')
@@ -805,6 +830,13 @@ newsletter_monthly_v5.register(app, globals())
 # First-party search discovery; does not alter auth, billing, or private CRM routes.
 import seo_discovery
 seo_discovery.register(app, database, DEFAULT_TENANT)
+
+import lawsearch_booking
+lawsearch_booking.register(app, globals())
+import lawsearch_handoff
+lawsearch_handoff.register(app, globals())
+import lawsearch_publication
+lawsearch_publication.register(app, globals())
 
 if __name__=='__main__':
     import uvicorn

@@ -44,19 +44,24 @@ def test_wiki_reader_is_a_standalone_research_detail_view():
 
 def test_generated_legal_visual_is_used_by_wiki():
     wiki = read("static/wiki.html")
-    stylesheet = read("static/portal-workspaces.css")
+    # WIKI v12 is deliberately text-first; the generated visual remains available in Strategy.
+    stylesheet = read("static/lawygo-wiki-restored-20261111.css")
     asset = ROOT / "static/img/design/legal-knowledge-city.webp"
-
     assert asset.exists()
-    assert "portal-wiki-image" in wiki
-    assert "/static/img/design/legal-knowledge-city.webp" in stylesheet
+    assert "/static/img/design/legal-knowledge-city.webp" in read("static/strategy.html")
+    assert 'class="wiki-reference-v12"' in wiki
+    assert "wref-searchbox" in wiki and "wref-topic-index" in wiki
+    assert "body.wiki-reference-v12" in stylesheet
 
 
 def test_wiki_and_note_keep_shared_platform_navigation():
     for page in ("static/wiki.html", "static/note.html"):
         html = read(page)
-        assert "/static/platform-switcher.css" in html
-        assert "/static/platform-switcher.js" in html
+        assert "/static/lawygo-editorial-portal-v8.css" in html
+        assert "/static/lawygo-editorial-portal-v8.js" in html
+        shell = read("static/lawygo-editorial-portal-v8.js")
+        for url in ("/journal","/p/wiki","/p/note","/p/pan","/pro","/p/lawsearch"):
+            assert url in shell
         assert '<meta name="description"' in html
 
 
@@ -101,7 +106,8 @@ def test_pan_note_korean_first_text_layout():
     assert "법률자료 검색과 문서 정리" in note
     assert "문서 서식 선택" in note
     assert 'id="lnw-chat-form"' in note and 'id="noteDraftContent"' in note
-    assert note.index('id="note-editor"') < note.index('id="ly-note-ai"')
+    assert note.index('id="note-chat-workspace"') < note.index('id="note-editor"')
+    assert 'id="noteDraftTitle"' in note and 'id="noteDraftContent"' in note
     assert "wiki-native-workspace" not in note
     assert 'href="/p/wiki?view=search"' in note
     assert "Korean-first PAN / text-first NOTE" in css
