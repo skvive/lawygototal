@@ -82,6 +82,7 @@ jobs:
       - run: |
           node --check static/lawsearch/lawsearch.js
           node --check static/lawsearch/pilot.js
+          node --test tests/test_lawsearch_statutory.cjs
           npm install --no-save --no-audit playwright@1.64.1
           npx playwright install --with-deps chromium
       - name: Run isolated browser checks
@@ -98,6 +99,7 @@ jobs:
           done
           node qa/lawsearch-browser-qa.cjs
           node qa/lawsearch-blog-qa.cjs
+          node qa/lawsearch-statutory-qa.cjs
           python scripts/package_lawsearch.py
       - uses: actions/upload-artifact@v4
         if: always()
@@ -105,5 +107,5 @@ jobs:
           name: lawsearch-responsive-qa
           path: |
             qa-output/lawsearch/
-            qa-output/LAWSEARCH_TEMPLATE_v1.8.zip
+            qa-output/LAWSEARCH_TEMPLATE_v1.9.zip
           retention-days: 14
