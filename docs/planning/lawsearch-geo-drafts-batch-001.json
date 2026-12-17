@@ -1,0 +1,161 @@
+{
+  "schema": 1,
+  "items": [
+    {
+      "id": "0745",
+      "answer": "근로계약서, 급여명세서, 출퇴근 기록, 업무 지시와 실제 근무일을 준비합니다. 시간급 통상임금의 구성과 연장근로에 대해 지급된 기본임금·수당을 나누어 표시하세요. 상시 근로자 수, 적용 예외 및 별도 약정도 상담에서 확인해야 합니다.",
+      "source_urls": [
+        "https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1029728509",
+        "https://www.law.go.kr/LSW/lsInfoP.do?ancYnChk=0&chrClsCd=010202&efYd=20260820&lsiSeq=283457&urlMode=lsInfoP"
+      ],
+      "status": "draft",
+      "review_required": true,
+      "reviewed_by": null,
+      "public": false,
+      "source_checked_on": "2026-12-17"
+    },
+    {
+      "id": "0746",
+      "answer": "노동·임금 분야의 경험을 확인하고, 통상임금 산정과 근로시간 자료 분석을 상담 범위에 포함할 수 있는지 문의하세요. 변호사의 등록 전문분야 여부는 실제 등록 자료로 확인해야 하며, 노동청 상담이나 공인노무사 상담도 사안에 따라 검토할 수 있습니다.",
+      "source_urls": [
+        "https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1029728509",
+        "https://www.law.go.kr/LSW/lsInfoP.do?ancYnChk=0&chrClsCd=010202&efYd=20260820&lsiSeq=283457&urlMode=lsInfoP"
+      ],
+      "status": "draft",
+      "review_required": true,
+      "reviewed_by": null,
+      "public": false,
+      "source_checked_on": "2026-12-17"
+    },
+    {
+      "id": "0747",
+      "answer": "일자별 소정근로 시작·종료, 실제 업무 시작·종료, 휴게, 야간·휴일 여부, 승인 또는 지시, 급여 지급 내역을 시간순으로 정리하세요. 근무시간과 법적으로 인정되는 근로시간은 같지 않을 수 있으므로 원본 증거와 추정치를 구분합니다.",
+      "source_urls": [
+        "https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1029728509",
+        "https://www.law.go.kr/LSW/lsInfoP.do?ancYnChk=0&chrClsCd=010202&efYd=20260820&lsiSeq=283457&urlMode=lsInfoP"
+      ],
+      "status": "draft",
+      "review_required": true,
+      "reviewed_by": null,
+      "public": false,
+      "source_checked_on": "2026-12-17"
+    },
+    {
+      "id": "0748",
+      "answer": "통지서의 작성 기관과 발신자, 사건번호, 요청 내용, 제출 기한 및 대상 기간을 확인하세요. 회사의 수당 계산서라면 통상임금 기준, 시간 수, 가산율 및 이미 지급된 금액을 대조합니다. 통지의 효력이나 불복기간을 일반 계산기로 판단하지 않습니다.",
+      "source_urls": [
+        "https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1029728509",
+        "https://www.law.go.kr/LSW/lsInfoP.do?ancYnChk=0&chrClsCd=010202&efYd=20260820&lsiSeq=283457&urlMode=lsInfoP"
+      ],
+      "status": "draft",
+      "review_required": true,
+      "reviewed_by": null,
+      "public": false,
+      "source_checked_on": "2026-12-17"
+    },
+    {
+      "id": "0749",
+      "answer": "국가법령정보센터에서 근로기준법 제56조의 적용 시점에 맞는 버전을 확인하고 고용노동부 노동포털에서 상담 경로를 확인하세요. 연장근로 외 야간·휴일 가산, 사업장 적용 범위, 청구기간과 구제 절차는 사실관계에 맞게 별도 검토해야 합니다.",
+      "source_urls": [
+        "https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1029728509",
+        "https://www.law.go.kr/LSW/lsInfoP.do?ancYnChk=0&chrClsCd=010202&efYd=20260820&lsiSeq=283457&urlMode=lsInfoP"
+      ],
+      "status": "draft",
+      "review_required": true,
+      "reviewed_by": null,
+      "public": false,
+      "source_checked_on": "2026-12-17"
+    },
+    {
+      "id": "0750",
+      "answer": "상담 신청 전에 근무기록 분석, 통상임금 산정, 미지급 수당 추정 및 진정·소송 대응이 각각 상담료 또는 별도 수임에 포함되는지 확인하세요. 예상 비용은 실제 제공자의 견적을 기준으로 하고 임의 수임료를 법정 금액으로 표시하지 않습니다.",
+      "source_urls": [
+        "https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1029728509",
+        "https://www.law.go.kr/LSW/lsInfoP.do?ancYnChk=0&chrClsCd=010202&efYd=20260820&lsiSeq=283457&urlMode=lsInfoP"
+      ],
+      "status": "draft",
+      "review_required": true,
+      "reviewed_by": null,
+      "public": false,
+      "source_checked_on": "2026-12-17"
+    },
+    {
+      "id": "0751",
+      "answer": "근로계약서의 소정근로시간, 휴게시간, 연장근로 약정, 고정수당 및 임금 구성과 급여명세서의 실제 지급 항목을 비교하세요. 포괄임금 약정의 유효성 및 추가 지급 의무는 구체적 근로형태와 증거에 따라 검토가 필요합니다.",
+      "source_urls": [
+        "https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1029728509",
+        "https://www.law.go.kr/LSW/lsInfoP.do?ancYnChk=0&chrClsCd=010202&efYd=20260820&lsiSeq=283457&urlMode=lsInfoP"
+      ],
+      "status": "draft",
+      "review_required": true,
+      "reviewed_by": null,
+      "public": false,
+      "source_checked_on": "2026-12-17"
+    },
+    {
+      "id": "0752",
+      "answer": "본인이 적법하게 보유한 근로계약서, 명세서, 근태표와 업무 연락 기록의 원본을 변경하지 않고 보관하세요. 작성일·수집경로와 사본 작성일을 기록하고, 제3자 개인정보·영업비밀이 포함된 자료의 제출 가능 범위를 전문가에게 확인합니다.",
+      "source_urls": [
+        "https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1029728509",
+        "https://www.law.go.kr/LSW/lsInfoP.do?ancYnChk=0&chrClsCd=010202&efYd=20260820&lsiSeq=283457&urlMode=lsInfoP"
+      ],
+      "status": "draft",
+      "review_required": true,
+      "reviewed_by": null,
+      "public": false,
+      "source_checked_on": "2026-12-17"
+    },
+    {
+      "id": "0753",
+      "answer": "회사에 문의하기 전 산정 대상 기간, 통상임금 기준, 기록된 연장근로시간, 기존 지급 수당과 차액을 구분하세요. 금액이나 법 위반을 단정하지 않고 정산 근거와 자료를 요청하는 방법을 상담에서 검토합니다.",
+      "source_urls": [
+        "https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1029728509",
+        "https://www.law.go.kr/LSW/lsInfoP.do?ancYnChk=0&chrClsCd=010202&efYd=20260820&lsiSeq=283457&urlMode=lsInfoP"
+      ],
+      "status": "draft",
+      "review_required": true,
+      "reviewed_by": null,
+      "public": false,
+      "source_checked_on": "2026-12-17"
+    },
+    {
+      "id": "0754",
+      "answer": "합의는 지급액, 대상 기간, 지급일, 추가 청구 처리 등 합의 문구의 효과를 검토해야 합니다. 진정이나 민사 절차는 관할·증거·소요 기간이 다를 수 있습니다. 어느 방법이 적합한지는 청구액, 자료, 시효 등 구체적 사정에 따라 확인합니다.",
+      "source_urls": [
+        "https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1029728509",
+        "https://www.law.go.kr/LSW/lsInfoP.do?ancYnChk=0&chrClsCd=010202&efYd=20260820&lsiSeq=283457&urlMode=lsInfoP"
+      ],
+      "status": "draft",
+      "review_required": true,
+      "reviewed_by": null,
+      "public": false,
+      "source_checked_on": "2026-12-17"
+    },
+    {
+      "id": "0755",
+      "answer": "국가법령정보센터에서 근로기준법 제56조와 제2조를 사건 발생 시점에 맞춰 조회하세요. 판례는 대법원 종합법률정보에서 통상임금, 연장근로, 근로시간 등으로 찾고 사실관계와 판결 선고일을 비교합니다. 판례의 존재만으로 본인 사건 결과를 예측하지 않습니다.",
+      "source_urls": [
+        "https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1029728509",
+        "https://www.law.go.kr/LSW/lsInfoP.do?ancYnChk=0&chrClsCd=010202&efYd=20260820&lsiSeq=283457&urlMode=lsInfoP"
+      ],
+      "status": "draft",
+      "review_required": true,
+      "reviewed_by": null,
+      "public": false,
+      "source_checked_on": "2026-12-17"
+    },
+    {
+      "id": "0756",
+      "answer": "상담 후에는 적용 법령과 지급 요건, 인정 가능한 근로시간, 통상임금 범위, 이미 지급된 수당, 추가로 확보할 자료 및 법적 기한을 확인하세요. 조치별 비용과 가능한 결과의 불확실성을 서면으로 정리하는 것이 좋습니다.",
+      "source_urls": [
+        "https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1029728509",
+        "https://www.law.go.kr/LSW/lsInfoP.do?ancYnChk=0&chrClsCd=010202&efYd=20260820&lsiSeq=283457&urlMode=lsInfoP"
+      ],
+      "status": "draft",
+      "review_required": true,
+      "reviewed_by": null,
+      "public": false,
+      "source_checked_on": "2026-12-17"
+    }
+  ]
+}
