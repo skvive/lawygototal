@@ -84,6 +84,8 @@ def init_db():
         integrations_v2.ensure_schema(db)
         import growth_v3
         growth_v3.schema(db)
+        import plugin_membership
+        plugin_membership.schema(db)
         import newsletter_monthly_v5
         newsletter_monthly_v5.ensure_schema(db)
         for product,boards in {
@@ -797,6 +799,8 @@ import integrations_v2
 integrations_v2.register(app, globals())
 import growth_v3
 growth_v3.register(app, globals())
+import plugin_membership
+plugin_membership.register(app, globals())
 import newsletter_v3
 newsletter_v3.register(app, globals())
 import newsletter_monthly_v5
