@@ -8,3 +8,5 @@
 - Existing NOTE/SUITE entitlement records are re-used; no new charge/settlement is performed. Existing payment events require trusted provider integration, reconciliation and legal approval before activating live billing. The pilot grant is not a purchased subscription.
 - Local QA: python -m unittest discover -s tests -p test_plugin_membership.py -v (synthetic SQLite, HTTP TestClient), node --check static/plugin-membership.js static/plugin-oauth.js.
 - Do not include case documents, seals, private templates, payment data or credentials in public repo or MCP.
+
+- Independent CI includes real FastAPI login with disposable SQLite and 4 viewport Playwright checks. The new public page uses the existing catch-all FastAPI route, preserving the production static route design contract.

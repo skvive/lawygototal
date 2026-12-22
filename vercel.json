@@ -135,14 +135,6 @@
       }
     },
     {
-      "src": "/plugin-membership",
-      "dest": "/static/plugin-membership.html",
-      "headers": {
-        "Cache-Control": "private, no-store, max-age=0",
-        "X-Robots-Tag": "noindex, nofollow"
-      }
-    },
-    {
       "src": "/api/(.*)",
       "dest": "app.py"
     },
