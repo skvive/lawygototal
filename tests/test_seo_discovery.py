@@ -71,11 +71,13 @@ class SeoDiscoveryTest(unittest.TestCase):
         self.assertEqual([
             "https://lawygo.lexid.site/sitemap-pages.xml",
             "https://lawygo.lexid.site/sitemap-articles.xml",
+            "https://lawygo.lexid.site/wiki/index/sitemap.xml",
         ], children)
         pages = ET.fromstring(self.client.get("/sitemap-pages.xml").content)
         urls = [e.text for e in pages.findall("s:url/s:loc", ns)]
         self.assertIn("https://lawygo.lexid.site/", urls)
         self.assertIn("https://lawygo.lexid.site/journal", urls)
+        self.assertIn("https://lawygo.lexid.site/wiki/index", urls)
         self.assertNotIn("https://lawygo.lexid.site/dashboard", urls)
         self.assertTrue(all(u.startswith("https://lawygo.lexid.site/") for u in urls))
         self.assertEqual(len(urls), len(set(urls)))
