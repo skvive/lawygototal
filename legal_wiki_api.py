@@ -43,6 +43,33 @@ def register(app, database, current_user, csrf):
         if not db.execute("SELECT to_regclass('legal_wiki.qualified_verified_revisions') IS NOT NULL AS ready").fetchone()["ready"]:
             raise HTTPException(503, "법률 DB 준비 중")
         db.execute("SELECT set_config('app.tenant',?,true)", (user["tenant"],))
+    @app.get("/api/wiki/v2/index")
+    def internal_index(category:str|None=None, sub:str|None=None, page:int=Query(1,ge=1), user=Depends(current_user), db=Depends(database)):
+        from legal_wiki_index import TOPICS, classify
+        guard(user,db)
+        if category and category not in {t[0] for t in TOPICS}: raise HTTPException(404)
+        if sub and not any(k==category and any(s[0]==sub for s in subs) for k,_,subs in TOPICS): raise HTTPException(404)
+        rows=db.execute("""SELECT r.id,r.title,r.status,EXISTS(SELECT 1 FROM legal_wiki.editorial_quality_proposals p
+            WHERE p.revision_id=r.id AND p.review_state='pending_review') AS has_proposal
+            FROM legal_wiki.wiki_revisions r WHERE r.tenant=? ORDER BY r.id""",(user["tenant"],)).fetchall()
+        items=[]; counts={}
+        for row in rows:
+            r=dict(row); cat,sk=classify(r["title"]); counts[cat]=counts.get(cat,0)+1
+            if (not category or cat==category) and (not sub or sk==sub):
+                items.append({**r,"category":cat,"sub":sk})
+        total=len(items); size=50
+        if page>max(1,(total+size-1)//size): raise HTTPException(404)
+        return {"items":items[(page-1)*size:page*size],"total":total,"page":page,"page_size":size,
+            "topics":[{"id":k,"label":label,"count":counts.get(k,0),"subs":[{"id":sk,"label":sl} for sk,sl,_ in subs]} for k,label,subs in TOPICS]}
+    @app.get("/api/wiki/v2/index/{revision_id}")
+    def internal_index_article(revision_id:int, user=Depends(current_user), db=Depends(database)):
+        guard(user,db)
+        r=db.execute("""SELECT id,title,status,body_markdown FROM legal_wiki.wiki_revisions
+            WHERE tenant=? AND id=?""",(user["tenant"],revision_id)).fetchone()
+        if not r: raise HTTPException(404)
+        p=db.execute("""SELECT proposed_body,review_state FROM legal_wiki.editorial_quality_proposals
+            WHERE revision_id=? AND review_state='pending_review' ORDER BY created_at DESC LIMIT 1""",(revision_id,)).fetchone()
+        return {"item":dict(r),"proposal":dict(p) if p else None}
     def verified(db, tenant, q, limit):
         return [dict(r) for r in db.execute("""SELECT id,title,summary,legal_as_of
           FROM legal_wiki.qualified_verified_revisions WHERE tenant=? AND
