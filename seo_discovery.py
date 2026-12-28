@@ -16,7 +16,7 @@ from fastapi import Depends, HTTPException, Response
 BASE = "https://lawygo.lexid.site"
 PUBLIC_PAGES = (
     "/", "/journal", "/channel", "/p/wiki", "/p/note", "/p/pan",
-    "/p/channel", "/pro", "/pricing", "/payment", "/partnership", "/strategy",
+    "/p/channel", "/wiki/index", "/pro", "/pricing", "/payment", "/partnership", "/strategy",
 )
 _CACHE = {"Cache-Control": "public, max-age=0, s-maxage=300"}
 
@@ -78,7 +78,7 @@ def register(app, database, tenant: str) -> None:
             '<?xml version="1.0" encoding="UTF-8"?>',
             '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
         ]
-        for path in ("/sitemap-pages.xml", "/sitemap-articles.xml"):
+        for path in ("/sitemap-pages.xml", "/sitemap-articles.xml", "/wiki/index/sitemap.xml"):
             chunks.append("<sitemap><loc>" + _xml(_canonical(path)) + "</loc></sitemap>")
         chunks.append("</sitemapindex>")
         return _xml_response("\n".join(chunks))
