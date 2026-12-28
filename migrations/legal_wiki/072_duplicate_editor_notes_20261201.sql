@@ -1,0 +1,7 @@
+-- Preliminary editorial assessment, not lawyer approval; no merges or deletions.
+CREATE TABLE IF NOT EXISTS legal_wiki.duplicate_screen_editor_notes(run_key text NOT NULL,topic_a bigint NOT NULL,topic_b bigint NOT NULL,proposed_label text NOT NULL CHECK(proposed_label IN ('overlap_high','related','distinct')),note text NOT NULL,reviewer_type text NOT NULL DEFAULT 'ai_editor_preliminary' CHECK(reviewer_type='ai_editor_preliminary'),created_at timestamptz NOT NULL DEFAULT now(),PRIMARY KEY(run_key,topic_a,topic_b),FOREIGN KEY(run_key,topic_a,topic_b) REFERENCES legal_wiki.duplicate_screen_candidates(run_key,topic_a,topic_b));
+INSERT INTO legal_wiki.duplicate_screen_editor_notes(run_key,topic_a,topic_b,proposed_label,note) VALUES ('wiki-dedup-20261201-v1',895,1104,'overlap_high','두 문서 모두 기준·가산금리, 변경주기, 통지, 실제 이자 재계산을 다룬다. 하나의 주제로 통합하는 편집안을 검토하되 통지 누락과 가산금리 오류 예외를 보존.'),
+('wiki-dedup-20261201-v1',905,1184,'overlap_high','두 문서 모두 공부상 용도와 실제 이용, 신청 및 승인 범위가 핵심이다. 기존 허용용도와 경미 변경 및 일시 사용의 구분을 보존한 통합안 검토.'),
+('wiki-dedup-20261201-v1',600,1121,'related','종료 시 반환과 법정 보존은 상위 주제, 반출 파일 완전성 및 형식은 세부 쟁점으로 구분할 수 있다. 기존 베타 문서는 보존하고 교차 링크 검토.'),
+('wiki-dedup-20261201-v1',34,36,'distinct','상가와 주택의 법령 및 적용 범위가 다른 문서다. 유사한 표현에도 별도 주제로 유지하는 편집안.'),
+('wiki-dedup-20261201-v1',955,1172,'overlap_high','양 문서가 인계량과 실제 처리량 차이, 계량 오차, 수분 변화 및 계약 정산을 공통으로 다룬다. 통합 시 계량 시점 및 별도 적재 쟁점을 보존.') ON CONFLICT DO NOTHING;
