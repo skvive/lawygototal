@@ -5,7 +5,7 @@
  const opt=(value,label)=>{const o=document.createElement("option");o.value=value;o.textContent=label;return o};
  function subs(){sub.replaceChildren(opt("","전체"));const t=topics.find(x=>x.id===category.value);if(t)t.subs.forEach(s=>sub.append(opt(s.id,s.label)))}
  async function fetchData(url){const r=await fetch(url,{credentials:"same-origin",cache:"no-store"});if(!r.ok)throw Error(String(r.status));return r.json()}
- async function detail(id){const token=++detailRequest;const box=el("index-detail");box.hidden=false;el("index-title").textContent="조회 중";el("index-original").textContent="";el("index-proposal").textContent="";
+ async function detail(id){const url=new URL(location.href);url.searchParams.set("revision",String(id));history.replaceState(null,"",url);const token=++detailRequest;const box=el("index-detail");box.hidden=false;el("index-title").textContent="조회 중";el("index-original").textContent="";el("index-proposal").textContent="";
  try{const d=await fetchData("/api/wiki/v2/index/"+encodeURIComponent(id));if(token!==detailRequest)return;
  el("index-title").textContent=d.item.title;el("index-original").textContent=d.item.body_markdown;el("index-proposal").textContent=d.proposal?.proposed_body||"편집안 없음";box.scrollIntoView({block:"nearest"});}
  catch(e){if(token===detailRequest)el("index-title").textContent="자료 조회 실패 ("+e.message+")"}}
@@ -21,4 +21,5 @@
  el("index-filters").addEventListener("submit",e=>{e.preventDefault();page=1;load()});
  el("index-prev").addEventListener("click",()=>{if(page>1){page--;load()}});
  el("index-next").addEventListener("click",()=>{if(page*size<total){page++;load()}});load();
+ const initial=new URLSearchParams(location.search).get("revision");if(initial&&/^\d{1,12}$/.test(initial))detail(initial);
 })();
