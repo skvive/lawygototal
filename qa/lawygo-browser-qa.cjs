@@ -69,19 +69,22 @@ const tasks = [];
  const page=await testContext.newPage();
  const check=(name,pass,details)=>tasks.push({name,pass:!!pass,...(details?{details}: {})});
  try{
-  await page.route('**/api/journal/feed',route=>route.fulfill({status:200,contentType:'application/json',
-   body:JSON.stringify({kr:[{id:'qa-korean',region:'kr',title:'한국 지식재산 정책 개정',summary:'지식재산 및 법률 정책 안내',source:'공식 자료',
-    published:'2026-11-21',url:'https://example.com/kr'}],us:[{id:'qa-english',region:'us',title:'Federal Markets Policy Update',summary:'Markets in 2026',
-    source:'U.S. public source',published:'2026-11-20',url:'https://example.com/us'}],editorial:[]})}));
+  await page.route('**/api/journal/feed',route=>route.fulfill({status:200,contentType:'application/json',body:'{}'}));
+  await page.route(/\/api\/pan\/content\?type=all&limit=100$/,route=>route.fulfill({status:200,contentType:'application/json',
+   body:JSON.stringify({items:[
+    {content_type:'newswire',title:'법원 공개자료',summary:'법률 정책 안내',source:'뉴스와이어',published:'2026-11-22',url:'https://www.newswire.co.kr/news/qa-1',thumb_url:'https://img.newswire.co.kr/qa-1.jpg'},
+    {content_type:'newswire',title:'한국 지식재산 정책 개정',summary:'지식재산 및 법률 정책 안내',source:'뉴스와이어',published:'2026-11-21',url:'https://www.newswire.co.kr/news/qa-2',thumb_url:'https://img.newswire.co.kr/qa-2.jpg'}
+   ]})}));
+  await page.route('https://img.newswire.co.kr/**',route=>route.fulfill({status:200,contentType:'image/png',
+   body:Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/aZkAAAAASUVORK5CYII=','base64')}));
   await page.goto(BASE+'/journal',{waitUntil:'domcontentloaded'});
   await page.locator('#journal-front-left .side-story').first().waitFor({timeout:12000});
   check('journal-newspaper-layout',await page.locator('.front-grid,#journal-lead,#journal-front-left,#journal-right').count()===4);
   check('journal-live-feed-restored',(await page.locator('#journal-front-left').textContent()).includes('한국 지식재산 정책 개정'));
-  await page.locator('#journal-front-left .side-story').first().click();
-  check('journal-editorial-reader',(await page.locator('#journal-issue-overlay').getAttribute('aria-hidden'))==='false');
-  await page.locator('#journal-issue-close').click();
+  const sourceCard=page.locator('#journal-front-left .side-story').first();
+  check('journal-source-reader',(await sourceCard.getAttribute('href'))==='https://www.newswire.co.kr/news/qa-2' && (await sourceCard.getAttribute('target'))==='_blank');
   check('journal-newsletter-preserved',await page.locator('#newsletterSignupJournal').count()===1);
-  await page.unroute('**/api/journal/feed');
+  await page.unrouteAll({behavior:'wait'});
  }catch(e){check('journal-restoration-smoke',false,String(e).slice(0,250))}
  try{
   await page.route('**/api/posts?product=wiki&limit=12',route=>route.fulfill({status:200,contentType:'application/json',
