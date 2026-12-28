@@ -1,5 +1,5 @@
 {
-  "release": "20261121-pan-note-ko-v13",
-  "description": "Korean-first PAN and text-first NOTE, retained LAWYGO JOURNAL and WIKI v12",
+  "release": "20261228-wiki-index-v17",
+  "description": "Legal wiki index and synchronized public asset references",
   "source_branch": "master"
 }
