@@ -5,6 +5,7 @@ Real API auth, AI providers, and publication rights must be checked independentl
 """
 from pathlib import Path
 import unittest
+import json
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -54,10 +55,10 @@ class FiveServiceIntegrationTest(unittest.TestCase):
         self.assertFalse(_is_legal_topic({"title": "패션 룩북과 쇼핑 신상품", "summary": "생활용품 할인과 이벤트"}))
         self.assertFalse(_is_legal_topic({"title": "", "summary": ""}))
         pan = read("static/pan.html")
-        self.assertIn('id="pan-legal-live"', pan)
-        self.assertIn('id="pan-legal-live-feed"', pan)
-        self.assertIn('id="pan-legal-player"', pan)
-        self.assertIn('id="pan-legal-player-close"', pan)
+        for ident in ("pan-us-legal", "pan-real-post-grid", "pan-post-detail", "pan-detail-close"):
+            self.assertIn(f'id="{ident}"', pan)
+        self.assertIn("/api/pan/content", read("static/pan-platform.js"))
+        self.assertIn("youtube-nocookie.com", read("static/pan-published-v2-20261108.js"))
 
     def test_pro_korean_guide_preserves_external_product_link(self):
         pro = read("static/pro.html")
@@ -81,13 +82,14 @@ class FiveServiceIntegrationTest(unittest.TestCase):
         self.assertIn("/api/pan/content", script)
         self.assertIn("youtube-nocookie.com/embed/", script)
         self.assertNotIn("innerHTML", script)
+        release = json.loads(read("static/design-release.json"))["release"]
         for path in ("journal", "pan", "note"):
             html = read(f"static/{path}.html")
-            self.assertIn('href="/static/lawygo-service-integration-20261105.css?v=20261121-pan-note-ko-v13"', html)
+            self.assertIn(f'href="/static/lawygo-service-integration-20261105.css?v={release}"', html)
         for path in ("pan", "note"):
-            self.assertIn('src="/static/lawygo-service-integration-20261105.js?v=20261121-pan-note-ko-v13"', read(f"static/{path}.html"))
+            self.assertIn(f'src="/static/lawygo-service-integration-20261105.js?v={release}"', read(f"static/{path}.html"))
         wiki = read("static/wiki.html")
-        self.assertIn('src="/static/lawygo-wiki-restored-20261111.js?v=20261121-pan-note-ko-v13"', wiki)
+        self.assertIn(f'src="/static/lawygo-wiki-restored-20261111.js?v={release}"', wiki)
 
 
     def test_journal_excludes_business_announcements_but_keeps_legal_news(self):
