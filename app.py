@@ -806,6 +806,9 @@ newsletter_monthly_v5.register(app, globals())
 import seo_discovery
 seo_discovery.register(app, database, DEFAULT_TENANT)
 
+import legal_wiki_index
+legal_wiki_index.register(app, database, DEFAULT_TENANT)
+
 if __name__=='__main__':
     import uvicorn
     uvicorn.run('app:app',host='127.0.0.1',port=8018,reload=False)
