@@ -24,6 +24,15 @@ def fetch_titles(tenant):
         raise HTTPException(503, "내부 목차에 연결할 수 없습니다.", headers=HEADERS) from None
 
 def register(app, current_user):
+    @app.middleware("http")
+    async def protect_staff_cache(request, call_next):
+        response = await call_next(request)
+        if request.url.path.startswith(("/api/staff/wiki-index", "/staff/wiki/index")):
+            response.headers["Cache-Control"] = "private, no-store"
+            response.headers["Vary"] = "Cookie"
+            response.headers["X-Robots-Tag"] = "noindex, nofollow"
+        return response
+
     def staff(user):
         if user["role"] not in ("admin", "editor"):
             raise HTTPException(403, "직원 검수 권한이 필요합니다.", headers=HEADERS)
