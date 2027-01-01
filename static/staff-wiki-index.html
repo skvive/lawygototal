@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>내부 법률 목차 | LAWYGO</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#18283d;font:16px/1.55 system-ui,sans-serif}header{background:#142d4e;color:white;padding:14px max(20px,calc((100% - 1100px)/2))}header a{color:white}main{max-width:1100px;margin:auto;padding:26px 18px}a{color:#20558d}h1{margin:8px 0}p{margin:8px 0}.muted{color:#52657b}.panel,article{background:white;border:1px solid #d9e2ed;border-radius:12px;padding:18px;margin:14px 0}form,.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:end}label{display:grid;gap:4px;font-size:14px}input,select,button{font:inherit;border:1px solid #b9c8d8;border-radius:8px;padding:10px;background:white;color:inherit}button{cursor:pointer;background:#173b65;color:white}button:disabled{opacity:.45;cursor:default}.layout{display:grid;grid-template-columns:220px 1fr;gap:20px}.topics{display:grid;gap:6px;align-content:start}.topics button{text-align:left;background:white;color:#244769}.topics button[aria-current=true]{background:#173b65;color:white}.topics small{float:right}ol{padding-left:26px}li{padding:10px 0;border-bottom:1px solid #e2e8f0}small{color:#53677e}#status{min-height:26px} [hidden]{display:none!important}@media(max-width:680px){.layout{grid-template-columns:1fr}.topics{display:flex;overflow:auto}.topics button{white-space:nowrap}}
+</style></head><body>
+<header><a href="/p/wiki">LAWYGO WIKI</a> · <a href="/wiki/index">공개 목차</a></header>
+<main><p class="muted">LAWYGO · 직원 검토</p><h1>내부 법률 목차</h1>
+<p class="muted">미승인 자료의 제목과 검토 상태를 확인합니다. 원본 상태는 법률 검증 또는 공개 승인을 뜻하지 않습니다.</p>
+<section class="panel" id="login" hidden><h2>직원 로그인</h2><form id="login-form">
+<label>이메일<input name="email" type="email" autocomplete="username" required></label>
+<label>비밀번호<input name="password" type="password" autocomplete="current-password" required></label><button>로그인</button></form><p id="login-error" role="alert"></p></section>
+<p id="status" role="status" aria-live="polite">권한을 확인하고 있습니다.</p>
+<section id="workspace" hidden><form class="panel" id="filters">
+<label>제목 검색<input id="q" maxlength="100" placeholder="법률 용어 검색"></label>
+<label>세부 분야<select id="sub"><option value="">전체</option></select></label><button>검색</button></form>
+<div class="layout"><aside><h2>분야</h2><div id="topics" class="topics"></div></aside>
+<section><h2 id="heading">전체 분야</h2><ol id="items"></ol><div class="controls"><button id="prev" type="button">이전</button><span id="page"></span><button id="next" type="button">다음</button></div></section></div></section>
+<article id="detail" hidden><h2 id="detail-title"></h2><p id="detail-meta"></p><a href="/staff/wiki/index">목차로 돌아가기</a></article>
+</main><script>
+"use strict";
+const el=id=>document.getElementById(id);
+let category="",sub="",q="",page=1,topics=[],seq=0;
+const status=message=>el("status").textContent=message;
+function fail(code){el("workspace").hidden=true;el("detail").hidden=true;
+ if(code===401){el("login").hidden=false;status("직원 로그인이 필요합니다.");}
+ else if(code===403){el("login").hidden=true;status("관리자 또는 편집자 권한이 필요합니다.");}
+ else status("내부 목차 연결을 확인해 주세요. ("+code+")");}
+function subOptions(){const sel=el("sub");sel.replaceChildren(new Option("전체",""));
+ const t=topics.find(x=>x.id===category);for(const s of t?.subs||[])sel.add(new Option(s.label,s.id));sel.value=sub;}
+function address(){const p=new URLSearchParams();if(category)p.set("category",category);if(sub)p.set("sub",sub);if(q)p.set("q",q);if(page>1)p.set("page",page);return p.toString();}
+function setUrl(){history.replaceState(null,"","/staff/wiki/index"+(address()?"?"+address():""));}
+async function render(){
+ const token=++seq;status("목차 조회 중");const p=new URLSearchParams(address());
+ try{const r=await fetch("/api/staff/wiki-index?"+p,{credentials:"same-origin",cache:"no-store"});
+ if(token!==seq)return;if(!r.ok){fail(r.status);return;}const d=await r.json();if(token!==seq)return;
+ topics=d.topics;el("login").hidden=true;el("workspace").hidden=false;
+ el("topics").replaceChildren();
+ for(const t of [{id:"",label:"전체 분야",count:topics.reduce((n,x)=>n+x.count,0)},...topics]){
+  const b=document.createElement("button");b.type="button";b.textContent=t.label+" · "+t.count;b.setAttribute("aria-current",String(t.id===category));
+  b.onclick=()=>{category=t.id;sub="";page=1;subOptions();render();};el("topics").append(b);}
+ subOptions();el("heading").textContent=topics.find(x=>x.id===category)?.label||"전체 분야";
+ el("items").replaceChildren();el("items").start=(page-1)*50+1;
+ for(const row of d.items){const li=document.createElement("li"),a=document.createElement("a"),m=document.createElement("small");
+  a.href="/staff/wiki/index?revision="+encodeURIComponent(row.id);a.textContent=row.title;
+  m.textContent=" · "+(row.has_proposal?"편집안 검토 대기":"편집안 없음")+" · 원본 상태 "+row.source_status;
+  li.append(a,m);el("items").append(li);}
+ el("page").textContent=page+" / "+d.pages;el("prev").disabled=page<=1;el("next").disabled=page>=d.pages;
+ status("내부 제목 "+d.total.toLocaleString("ko-KR")+"건 · 스냅샷 "+d.snapshot);setUrl();
+ }catch{if(token===seq)fail("연결 오류");}}
+async function detail(id){try{const r=await fetch("/api/staff/wiki-index/"+encodeURIComponent(id),{credentials:"same-origin",cache:"no-store"});
+ if(!r.ok){fail(r.status);return;}const d=await r.json();el("login").hidden=true;el("detail").hidden=false;
+ el("detail-title").textContent=d.title;el("detail-meta").textContent="문서 "+d.id+" · "+(d.has_proposal?"편집안 검토 대기":"편집안 없음")+" · 원본 상태 "+d.source_status+" · "+d.snapshot;
+ status("제목 및 검토 상태만 표시합니다.");}catch{fail("연결 오류");}}
+const initial=new URLSearchParams(location.search);category=initial.get("category")||"";sub=initial.get("sub")||"";q=(initial.get("q")||"").slice(0,100);page=Math.max(1,Number(initial.get("page"))||1);el("q").value=q;
+el("filters").onsubmit=e=>{e.preventDefault();q=el("q").value.trim();sub=el("sub").value;page=1;render();};
+el("prev").onclick=()=>{if(page>1){page--;render();}};el("next").onclick=()=>{page++;render();};
+el("login-form").onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);el("login-error").textContent="";
+ try{const r=await fetch("/api/auth/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:f.get("email"),password:f.get("password")})});
+ if(!r.ok){el("login-error").textContent="로그인 정보를 확인하세요.";return;}e.target.reset();start();}catch{el("login-error").textContent="로그인 연결 오류입니다.";}};
+function start(){const id=initial.get("revision");if(id&&/^\d+$/.test(id))detail(id);else render();}start();
+</script></body></html>

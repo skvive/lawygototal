@@ -34,7 +34,7 @@ def shell(title, description, body, canonical):
     return f"""<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)} | LAWYGO WIKI</title><meta name="description" content="{e(description)}">
 <link rel="canonical" href="https://lawygo.lexid.site{e(canonical)}"><link rel="stylesheet" href="/static/legal-wiki-index.css"></head>
-<body><header><a href="/p/wiki">LAWYGO WIKI</a><nav aria-label="주요 메뉴"><a href="/wiki/index">법률 목차</a> <a href="/p/wiki?view=search">통합 검색</a></nav></header><main>{body}</main>
+<body><header><a href="/p/wiki">LAWYGO WIKI</a><nav aria-label="주요 메뉴"><a href="/wiki/index">법률 목차</a> <a href="/staff/wiki/index">직원 검토 목차</a> <a href="/p/wiki?view=search">통합 검색</a></nav></header><main>{body}</main>
 <footer>법령과 판례의 적용 시점은 공식 원문에서 확인하세요.</footer></body></html>"""
 
 def register(app, database, tenant):
