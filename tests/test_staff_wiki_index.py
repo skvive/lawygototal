@@ -22,7 +22,9 @@ class StaffIndexTest(unittest.TestCase):
     def test_auth_before_data_access(self):
         with patch.object(staff, "fetch_titles") as fetch:
             self.user = None
-            self.assertEqual(self.client.get("/api/staff/wiki-index").status_code, 401)
+            unauthorized = self.client.get("/api/staff/wiki-index")
+            self.assertEqual(unauthorized.status_code, 401)
+            self.assertIn("no-store", unauthorized.headers["cache-control"])
             self.user = {"tenant": "demo", "role": "viewer"}
             self.assertEqual(self.client.get("/api/staff/wiki-index/7").status_code, 403)
             fetch.assert_not_called()
