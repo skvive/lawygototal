@@ -809,6 +809,9 @@ seo_discovery.register(app, database, DEFAULT_TENANT)
 import legal_wiki_index
 legal_wiki_index.register(app, database, DEFAULT_TENANT)
 
+import legal_wiki_staff_index
+legal_wiki_staff_index.register(app, current_user)
+
 if __name__=='__main__':
     import uvicorn
     uvicorn.run('app:app',host='127.0.0.1',port=8018,reload=False)
